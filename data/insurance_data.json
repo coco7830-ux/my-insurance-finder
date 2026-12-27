@@ -1,80 +1,5 @@
 [
   {
-    "id": "car-01",
-    "category": "자동차보험",
-    "insurer": "캐롯손해보험",
-    "name": "퍼마일 자동차보험 (주행거리 비례형)",
-    "summary": "연 7,000km 이하 저주행 운전자에게 압도적으로 유리한 탄 만큼 내는 다이렉트",
-    "monthlyPrice": 52000,
-    "annualPrice": 624000,
-    "priceNote": "기준: 만 35세 · 준중형(2,000만) · 1인 · 3년 무사고(14Z) · 대물 5억 · 자차 포함 · 연 1만km",
-    "coverageScore": 86,
-    "popularityScore": 86,
-    "popularityBadge": "저주행 인기",
-    "popularityNote": "주행거리 짧은 2030·세컨드카 가입 선호 상위",
-    "refundRate10y": 0,
-    "maxJoinAge": 85,
-    "payTerm": "매월 주행거리 정산 (연납 선택 가능)",
-    "maturity": "1년 만기",
-    "maturityYears": 1,
-    "tags": {
-      "age60plus": false,
-      "under10y": false,
-      "nonRenewal": false,
-      "lowRefund": false,
-      "simpleReview": false,
-      "direct": true
-    },
-    "keywords": [
-      "자동차",
-      "자동차보험",
-      "차보험",
-      "자차",
-      "대물",
-      "책임보험",
-      "다이렉트자동차"
-    ],
-    "carPricing": {
-      "baseAnnual": 624000,
-      "propertyDelta": {
-        "2억": -13000,
-        "3억": -6500,
-        "5억": 0,
-        "10억": 12000
-      },
-      "ownCarExcludeMul": 0.63,
-      "driverMul": {
-        "1인": 1.0,
-        "부부": 1.11,
-        "가족": 1.24
-      },
-      "ageMul": {
-        "20대": 1.52,
-        "30~40대": 1.0,
-        "50대+": 0.94
-      },
-      "mileageMul": {
-        "3천km": 0.56,
-        "7천km": 0.78,
-        "1만km": 1.0,
-        "1.5만km+": 1.26
-      }
-    },
-    "coverages": [
-      "캐롯플러그 자동 주행거리 측정 및 충격 감지 긴급출동",
-      "티맵 안전운전·할인특약 중복 적용",
-      "자기신체사고(또는 자동차상해) 및 무보험차 상해 2억"
-    ],
-    "cautions": [
-      "연 15,000km 이상 장거리 주행 시 일반 정액형 보험사보다 연 보험료가 높아짐"
-    ],
-    "officialUrl": "https://www.carrotins.com",
-    "featureTags": [
-      "탄만큼 월납(후불)",
-      "티맵·안전운전"
-    ]
-  },
-  {
     "id": "car-02",
     "category": "자동차보험",
     "insurer": "하나손해보험",
@@ -7114,6 +7039,58 @@
       "충치·보존 실속",
       "임플란트 무제한",
       "다이렉트 전용"
+    ]
+  },
+  {
+    "id": "dental-12",
+    "category": "치아보험",
+    "insurer": "신협공제",
+    "name": "신협 무배당 든든한 치아공제 (표준형)",
+    "summary": "공제 특유의 낮은 사업비로 보존치료(레진·크라운)와 임플란트 보철을 합리적으로 보장",
+    "monthlyPrice": 19400,
+    "priceNote": "기준: 만 35세 · 충전+크라운+임플란트 100만 · 10년납 10년 만기",
+    "coverageScore": 88,
+    "popularityScore": 83,
+    "popularityBadge": "공제 인기",
+    "popularityNote": "전국 신협 조합원·실속파 치아공제 꾸준한 가입",
+    "refundRate10y": 0,
+    "maxJoinAge": 65,
+    "payTerm": "10년납",
+    "maturity": "10년 만기",
+    "maturityYears": 10,
+    "tags": {
+      "age60plus": true,
+      "under10y": false,
+      "nonRenewal": true,
+      "lowRefund": false,
+      "simpleReview": false,
+      "direct": false
+    },
+    "keywords": [
+      "치아",
+      "치아보험",
+      "치과",
+      "임플란트",
+      "크라운",
+      "레진",
+      "충치",
+      "보철",
+      "신협",
+      "신협공제"
+    ],
+    "coverages": [
+      "충치·치주질환 보존치료(레진·인레이·온레이·크라운) 합리적 공제 요율 보장",
+      "임플란트·브릿지·틀니 보철치료 연간 한도 내 보장",
+      "영구치 발거·신경치료(치수치료) 및 치과 통원 치료 지원"
+    ],
+    "cautions": [
+      "가입 후 면책기간 90일 및 1~2년 이내 50% 감액기간 존재",
+      "가입 전 이미 진단받은 충치·발치 예정 치아는 보상 제외"
+    ],
+    "officialUrl": "https://www.cu.co.kr",
+    "featureTags": [
+      "공제 저요율",
+      "보존+보철 표준"
     ]
   },
   {
