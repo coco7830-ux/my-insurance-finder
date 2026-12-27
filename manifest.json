@@ -1,7 +1,7 @@
 {
   "name": "내 맞춤 보험 찾기",
   "short_name": "맞춤보험찾기",
-  "description": "국내 42개 보험사 많이 가입한 순·나이별 가격 계산·특장점 비교 앱 v6",
+  "description": "국내 42개 보험사 233개 상품 정밀 비교 · 65/75세·100세 만기 실시간 계산 v7",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f6fa",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>내 맞춤 보험 찾기 v6</title>
+  <title>내 맞춤 보험 찾기 v7</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -51,7 +51,7 @@
 
     button, input, select { font-family: inherit; }
 
-    /* ==================== Topbar: Slightly Larger Logo + Sort Tabs (많이 가입한 순 First!) ==================== */
+    /* ==================== Topbar ==================== */
     .topbar {
       position: sticky;
       top: 0;
@@ -302,7 +302,7 @@
       color: #fff;
     }
 
-    /* ==================== Unified Collapsible Filter & Real-Time Condition Drawer (Closed by Default!) ==================== */
+    /* ==================== Collapsible Filter & Real-Time Condition Drawer (Closed by Default!) ==================== */
     .filter-accordion {
       background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
       border: 1.5px solid #93c5fd;
@@ -391,9 +391,9 @@
       white-space: nowrap;
     }
     .age-input {
-      width: 62px;
+      width: 60px;
       height: 27px;
-      padding: 0 6px;
+      padding: 0 5px;
       border: 1.5px solid #93c5fd;
       border-radius: 6px;
       font-size: 12px;
@@ -425,6 +425,42 @@
       background: #eff6ff;
       border-color: #2563eb;
       color: #1d4ed8;
+    }
+    .flt-cross-tip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.2px;
+      color: #1e3a8a;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .flt-cross-btn {
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .flt-cross-btn:hover { background: #1d4ed8; }
+    .car-live-strip {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      color: #14532d;
+      font-weight: 700;
     }
     .flt-foot {
       display: flex;
@@ -956,7 +992,7 @@
   </style>
 </head>
 <body>
-  <!-- Sticky Topbar: Slightly Bigger Logo + Sort Tabs (많이 가입한 순 First & Default!) -->
+  <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <button class="brand-icon-btn" id="brandHome" title="처음으로">
@@ -987,7 +1023,7 @@
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="보험 검색 (자동차, 치아, 저축성, 신협, ㅈㄷㅊ)"
+          placeholder="보험 검색 (예: 치매 100세, 동양, 흥국, AIA, 신협, ㅈㄷㅊ)"
           autocomplete="off"
         />
         <button class="search-clear" id="searchClear" title="지우기">✕</button>
@@ -998,11 +1034,11 @@
       <div class="cat-2row-wrap" id="categoryPills"></div>
     </section>
 
-    <!-- Prominent Collapsible Filter & Real-Time Price Condition Panel (Always Closed by Default!) -->
+    <!-- Collapsible Smart Filter & Real-Time Condition Panel (Closed by Default!) -->
     <section class="filter-accordion" id="filterAccordion">
       <button type="button" class="filter-acc-header" id="filterAccHeader">
         <div class="filter-acc-left">
-          <span class="filter-acc-summary" id="filterAccSummary">🎛️ 맞춤 필터 · 나이·조건별 실시간 가격 계산</span>
+          <span class="filter-acc-summary" id="filterAccSummary">🎛️ 맞춤 필터 · 나이·만기·조건별 실시간 가격 계산</span>
           <span class="filter-active-dot" id="filterActiveDot" style="display:none;">적용중</span>
         </div>
         <span class="filter-acc-toggle" id="filterAccToggle">필터 열기 ▾</span>
@@ -1086,7 +1122,7 @@
           </div>
           <div class="form-field">
             <label>보험사 *</label>
-            <input name="insurer" required placeholder="예: 삼성화재, 신협공제" />
+            <input name="insurer" required placeholder="예: 삼성화재, 동양생명, 신협공제" />
           </div>
           <div class="form-field full">
             <label>상품명 *</label>
@@ -1102,7 +1138,7 @@
           </div>
           <div class="form-field">
             <label>납입 / 만기</label>
-            <input name="maturity" placeholder="예: 1년 만기 / 10년납" />
+            <input name="maturity" placeholder="예: 100세 만기 / 20년납" />
           </div>
           <div class="form-field">
             <label>이 견적만의 특장점</label>
@@ -1119,8 +1155,9 @@
 
   <script>
     const NON_AGE_CATEGORIES = new Set(["자동차보험", "화재/주택보험", "여행자보험", "펫보험", "저축성/연금보험"]);
+    const MATURITY_CATEGORIES = new Set(["치매/간병보험", "암보험", "건강/종합보험"]);
 
-    // Strict 가나다순 2-Row Layout (Row 1: 8 items, Row 2: 7 items)
+    // Strict 가나다순 2-Row Layout
     const CAT_ROW_1 = [
       { key: "전체", label: "전체" },
       { key: "건강/종합보험", label: "건강·종합" },
@@ -1184,25 +1221,47 @@
       return out;
     }
 
-    function matchesKorean(target, query) {
-      if (!query) return true;
-      const q = query.trim().toLowerCase().replace(/\s+/g, "");
+    function matchesSingleToken(target, token) {
+      const q = token.trim().toLowerCase();
       if (!q) return true;
-      const t = (target || "").toLowerCase().replace(/\s+/g, "");
-      if (t.includes(q)) return true;
-      return toChoseong(t).includes(toChoseong(q));
+      const t = (target || "").toLowerCase();
+      const tNoSpace = t.replace(/\s+/g, "");
+      if (t.includes(q) || tNoSpace.includes(q)) return true;
+      return toChoseong(tNoSpace).includes(toChoseong(q));
+    }
+
+    // Multi-word AND search: "치매 100세" / "동양 치아" / "100세 만기" all match accurately!
+    function matchesKoreanQuery(target, query) {
+      if (!query) return true;
+      const tokens = query.trim().split(/\s+/).filter(Boolean);
+      if (!tokens.length) return true;
+      return tokens.every(tok => matchesSingleToken(target, tok));
     }
 
     function defaultConditions() {
       return {
-        // 인보험 공통 (나이·성별·보장수준·갱신·심사·채널)
-        age: null,           // null = 상품 기본 기준 연령, 숫자(예: 64) = 실시간 나이별 재계산 + 가입가능 필터
+        // 인보험 공통
+        age: null,           // null = 기본, 숫자(예: 65, 75) = 실시간 재계산 + 가입가능 필터
         gender: "기본",       // 기본 | 남성 | 여성
         plan: "표준",         // 실속 | 표준 | 강화
-        renewal: "전체",      // 전체 | 비갱신 | 갱신
+        maturity: "전체",     // 전체 | 80세 만기 | 90세 만기 | 100세 만기 | 종신 | 10년 갱신
+        renewal: "전체",      // 전체 | 비갱신
         simpleOnly: false,
         directOnly: false,
-        // 자동차보험
+        // 실손 전용
+        silsonType: "전체",   // 전체 | 표준 | 유병자
+        // 종신 전용
+        wholePayTerm: "전체", // 전체 | 10년납 | 20년납
+        // 정기 전용
+        termMaturity: "전체", // 전체 | 10년 | 20년 | 60~70세
+        termSmoker: "비흡연", // 비흡연 | 흡연
+        // 운전자 전용 (대물·자차·km가 아닌 실제 운전자보험 조건!)
+        driverUse: "자가용",   // 자가용 | 영업용
+        driverTier: "표준",   // 핵심3대 | 표준 | 자부상강화
+        driverUnder10k: false,
+        driverCarLink: false,
+        driverAge80: false,
+        // 자동차보험 전용 (대물·자차·운전자·연령·주행거리 km)
         carProperty: "5억",
         carOwnCar: "include",
         carDriver: "1인",
@@ -1210,23 +1269,23 @@
         carMileage: "1만km",
         carBig4Only: false,
         // 저축성/연금보험
-        savMonthly: null,     // null | 50000 | 100000 | 200000 | 300000
-        savSubType: "전체",    // 전체 | 순수 저축성 (비과세) | 연금저축 (세액공제형) | 비과세 연금보험
-        savPayTerm: "전체",    // 전체 | 5년납 | 10년납
+        savMonthly: null,
+        savSubType: "전체",
+        savPayTerm: "전체",
         // 어린이/태아
-        childAge: "기본",      // 기본 | 태아 | 1세 | 5세 | 10세 | 25세
-        childMaturity: "전체", // 전체 | 30세 | 90세
+        childAge: "기본",
+        childMaturity: "전체", // 전체 | 30세 만기 | 90세 만기 | 100세 만기
         // 화재/주택
-        homeSize: "30평대",    // 20평대 | 30평대 | 40평대+
+        homeSize: "30평대",
         homeNeedWater: false,
         homeNeedAppliance: false,
         // 여행자
-        travelType: "전체",    // 전체 | 해외단기 | 국내 | 장기유학
-        travelDays: "3박4일",  // 2박3일 | 3박4일 | 7박8일 | 14일
+        travelType: "전체",
+        travelDays: "3박4일",
         // 펫
-        petSpecies: "전체",    // 전체 | 반려견 | 반려묘
-        petAge: "1~3세",       // 1~3세 | 4~6세 | 7~10세
-        petRatio: "기본"       // 기본 | 70% | 80% | 90%
+        petSpecies: "전체",
+        petAge: "1~3세",
+        petRatio: "기본"
       };
     }
 
@@ -1237,12 +1296,12 @@
       compareIds: [],
       search: "",
       category: "전체",
-      sort: "popDesc",       // ★ 항상 '🔥 많이 가입한 순'이 기본!
+      sort: "popDesc",
       onlyFavorites: false,
       weightMode: "balanced",
       compareZoom: "100",
       acIndex: -1,
-      filterOpen: false,     // ★ 필터는 기본적으로 항상 닫혀있음!
+      filterOpen: false,
       cond: defaultConditions()
     };
 
@@ -1294,7 +1353,7 @@
       });
     }
 
-    /* ==================== Realistic Category-Specific Actuarial Price Scaling Engine ==================== */
+    /* ==================== Accurate Actuarial Price Scaling Engine (65세 / 75세 / 100세 만기 지원) ==================== */
     function interpolateCurve(age, points) {
       if (age <= points[0][0]) return points[0][1];
       for (let i = 0; i < points.length - 1; i++) {
@@ -1309,15 +1368,37 @@
     }
 
     const AGE_CURVES = {
-      "치아보험":      [[20, 0.72], [30, 0.90], [35, 1.00], [45, 1.38], [55, 1.92], [60, 2.25], [64, 2.52], [70, 2.98]],
-      "암보험":        [[20, 0.56], [30, 0.80], [35, 1.00], [45, 1.52], [55, 2.24], [64, 2.95], [75, 3.85]],
-      "실손보험":      [[20, 0.70], [30, 0.88], [35, 1.00], [45, 1.48], [55, 2.25], [64, 3.40], [75, 4.90]],
-      "건강/종합보험": [[20, 0.65], [30, 0.86], [35, 1.00], [45, 1.36], [55, 1.88], [64, 2.48], [75, 3.25]],
-      "종신보험":      [[20, 0.72], [30, 0.86], [40, 1.00], [50, 1.34], [60, 1.78], [64, 2.00], [75, 2.75]],
-      "정기보험":      [[20, 0.52], [30, 0.78], [35, 1.00], [45, 1.75], [55, 3.10], [64, 4.65], [70, 6.00]],
-      "치매/간병보험": [[30, 0.52], [40, 0.68], [50, 0.88], [55, 1.00], [64, 1.44], [70, 1.85], [75, 2.30]],
-      "운전자보험":    [[20, 1.06], [35, 1.00], [50, 1.03], [64, 1.15], [75, 1.30]]
+      "치아보험":      [[20, 0.72], [30, 0.90], [35, 1.00], [45, 1.38], [55, 1.92], [65, 2.58], [70, 2.98], [75, 3.45]],
+      "암보험":        [[20, 0.56], [30, 0.80], [35, 1.00], [45, 1.52], [55, 2.24], [65, 3.04], [70, 3.45], [75, 3.92], [80, 4.45]],
+      "실손보험":      [[20, 0.70], [30, 0.88], [35, 1.00], [45, 1.48], [55, 2.25], [65, 3.55], [70, 4.20], [75, 4.95]],
+      "건강/종합보험": [[20, 0.65], [30, 0.86], [35, 1.00], [45, 1.36], [55, 1.88], [65, 2.55], [70, 2.90], [75, 3.30], [80, 3.75]],
+      "종신보험":      [[20, 0.72], [30, 0.86], [40, 1.00], [50, 1.34], [60, 1.78], [65, 2.06], [70, 2.38], [75, 2.75]],
+      "정기보험":      [[20, 0.52], [30, 0.78], [35, 1.00], [45, 1.75], [55, 3.10], [65, 4.85], [70, 6.00]],
+      "치매/간병보험": [[30, 0.52], [40, 0.68], [50, 0.88], [55, 1.00], [65, 1.50], [70, 1.88], [75, 2.34], [80, 2.88]],
+      "운전자보험":    [[20, 1.06], [35, 1.00], [50, 1.03], [65, 1.16], [75, 1.30], [80, 1.42]]
     };
+
+    function getMaturityMultiplier(cat, fromMat, toMat) {
+      if (!toMat || toMat === "전체" || fromMat === toMat) return 1.0;
+      const toRank = toMat.includes("80세") ? 80 : (toMat.includes("90세") ? 90 : (toMat.includes("100세") ? 100 : (toMat.includes("종신") ? 105 : 0)));
+      const fromRank = fromMat.includes("80세") ? 80 : (fromMat.includes("90세") ? 90 : (fromMat.includes("100세") ? 100 : (fromMat.includes("종신") ? 105 : 0)));
+      if (!toRank || !fromRank || toRank === fromRank) return 1.0;
+
+      if (cat === "치매/간병보험") {
+        // 치매는 90~100세 발병률이 급증해 100세 만기가 90세 대비 약 +15%, 종신이 +24%
+        const table = { 90: 1.00, 100: 1.15, 105: 1.24 };
+        return (table[toRank] || 1.0) / (table[fromRank] || 1.0);
+      }
+      if (cat === "암보험" || cat === "건강/종합보험") {
+        const table = { 80: 0.88, 90: 1.00, 100: 1.11 };
+        return (table[toRank] || 1.0) / (table[fromRank] || 1.0);
+      }
+      if (cat === "어린이/태아보험") {
+        const table = { 30: 0.72, 90: 1.00, 100: 1.08 };
+        return (table[toRank] || 1.0) / (table[fromRank] || 1.0);
+      }
+      return 1.0;
+    }
 
     function futureValueMonthly(monthly, payYears, holdYears, annualRate) {
       const rM = Math.pow(1 + annualRate, 1 / 12) - 1;
@@ -1365,7 +1446,34 @@
         };
       }
 
-      // 2) 저축성/연금보험 (월 적립액 변경 시 10년 실수령 & 은행 적금 비교 실시간 재계산!)
+      // 2) 운전자보험 (자가용/영업용 · 담보구성 · 가입나이)
+      if (cat === "운전자보험") {
+        let mul = 1.0;
+        const tags = [];
+        if (c.driverUse === "영업용") {
+          mul *= 1.46;
+          tags.push("영업용");
+        }
+        if (c.driverTier !== "표준") {
+          const isBaseHigh = p.monthlyPrice >= 15000;
+          if (c.driverTier === "핵심3대") {
+            mul *= isBaseHigh ? 0.64 : 0.85;
+            tags.push("핵심 3대");
+          } else if (c.driverTier === "자부상강화") {
+            mul *= isBaseHigh ? 1.0 : 1.42;
+            tags.push("자부상·상해 강화");
+          }
+        }
+        if (c.age !== null && !isNaN(c.age)) {
+          mul *= interpolateCurve(c.age, AGE_CURVES["운전자보험"]) / interpolateCurve(p.baseAge || 35, AGE_CURVES["운전자보험"]);
+          tags.push(`만 ${c.age}세`);
+        }
+        if (!tags.length) return p;
+        const mon = Math.max(5500, Math.round((p.monthlyPrice * mul) / 100) * 100);
+        return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${tags.join(" · ")} (${p.payTerm} / ${p.maturity})` };
+      }
+
+      // 3) 저축성/연금보험
       if (cat === "저축성/연금보험" && p.savingsInfo) {
         const targetMonthly = c.savMonthly || p.monthlyPrice;
         if (targetMonthly === p.monthlyPrice) return p;
@@ -1393,17 +1501,28 @@
         };
       }
 
-      // 3) 어린이/태아보험
+      // 4) 어린이/태아보험
       if (cat === "어린이/태아보험") {
-        if (c.childAge === "기본") return p;
-        const childMap = { "태아": 1.38, "1세": 1.08, "5세": 1.0, "10세": 1.06, "25세": 1.35 };
-        const baseM = p.baseAge === 0 ? 1.38 : 1.0;
-        const mul = (childMap[c.childAge] || 1.0) / baseM;
+        let mul = 1.0;
+        const tags = [];
+        let effMat = p.maturity;
+        if (c.childAge !== "기본") {
+          const childMap = { "태아": 1.38, "1세": 1.08, "5세": 1.0, "10세": 1.06, "25세": 1.35 };
+          const baseM = p.baseAge === 0 ? 1.38 : 1.0;
+          mul *= (childMap[c.childAge] || 1.0) / baseM;
+          tags.push(c.childAge);
+        }
+        if (c.childMaturity !== "전체" && (p.supportedMaturities || []).includes(c.childMaturity) && p.maturity !== c.childMaturity) {
+          mul *= getMaturityMultiplier(cat, p.maturity, c.childMaturity);
+          effMat = c.childMaturity;
+          tags.push(c.childMaturity);
+        }
+        if (!tags.length) return p;
         const mon = Math.max(8000, Math.round((p.monthlyPrice * mul) / 100) * 100);
-        return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${c.childAge} · ${p.payTerm} ${p.maturity}` };
+        return { ...p, monthlyPrice: mon, maturity: effMat, priceNote: `선택 기준: ${tags.join(" · ")} (${p.payTerm})` };
       }
 
-      // 4) 화재/주택보험
+      // 5) 화재/주택보험
       if (cat === "화재/주택보험") {
         const sizeMul = c.homeSize === "20평대" ? 0.82 : (c.homeSize === "40평대+" ? 1.32 : 1.0);
         if (sizeMul === 1.0) return p;
@@ -1411,7 +1530,7 @@
         return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${c.homeSize} 아파트 · ${p.maturity}` };
       }
 
-      // 5) 여행자보험
+      // 6) 여행자보험
       if (cat === "여행자보험") {
         if (c.travelDays === "3박4일" || p.name.includes("장기")) return p;
         const dayMul = { "2박3일": 0.78, "3박4일": 1.0, "7박8일": 1.68, "14일": 2.45 }[c.travelDays] || 1.0;
@@ -1419,7 +1538,7 @@
         return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${c.travelDays} 일정 (1회 일시납)` };
       }
 
-      // 6) 펫보험
+      // 7) 펫보험
       if (cat === "펫보험") {
         const ageMul = { "1~3세": 1.0, "4~6세": 1.34, "7~10세": 1.88 }[c.petAge] || 1.0;
         const ratioMul = { "기본": 1.0, "70%": 0.96, "80%": 1.12, "90%": 1.32 }[c.petRatio] || 1.0;
@@ -1428,11 +1547,12 @@
         return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${c.petAge} · 보장비율 ${c.petRatio === "기본" ? "표준" : c.petRatio}` };
       }
 
-      // 7) 인보험 (치아, 암, 실손, 건강/종합, 종신, 정기, 치매/간병, 운전자)
+      // 8) 인보험 (치아, 암, 실손, 건강/종합, 종신, 정기, 치매/간병)
       const curve = AGE_CURVES[cat];
       if (!curve) return p;
 
       let mul = 1.0;
+      let effMat = p.maturity;
       const tagsApplied = [];
 
       if (c.age !== null && !isNaN(c.age)) {
@@ -1449,7 +1569,12 @@
         tagsApplied.push(c.gender);
       }
 
-      if (c.plan !== "표준") {
+      if (cat === "정기보험" && c.termSmoker === "흡연") {
+        mul *= 1.36;
+        tagsApplied.push("흡연자");
+      }
+
+      if (cat !== "실손보험" && cat !== "종신보험" && cat !== "정기보험" && c.plan !== "표준") {
         const planMul = cat === "치아보험"
           ? (c.plan === "실속" ? 0.78 : 1.44)
           : (c.plan === "실속" ? 0.78 : 1.35);
@@ -1457,18 +1582,27 @@
         tagsApplied.push(cat === "치아보험" && c.plan === "강화" ? "임플란트·보철 강화" : `${c.plan}형`);
       }
 
+      // 만기 선택 적용 (치매/간병, 암, 건강/종합)
+      const wantMat = c.maturity;
+      if (wantMat !== "전체" && wantMat !== "10년 갱신" && (p.supportedMaturities || []).includes(wantMat) && p.maturity !== wantMat) {
+        mul *= getMaturityMultiplier(cat, p.maturity, wantMat);
+        effMat = wantMat;
+        tagsApplied.push(wantMat);
+      }
+
       if (tagsApplied.length === 0) return p;
       const mon = Math.max(5000, Math.round((p.monthlyPrice * mul) / 100) * 100);
       return {
         ...p,
         monthlyPrice: mon,
-        priceNote: `선택 기준: ${tagsApplied.join(" · ")} (${p.payTerm} / ${p.maturity})`
+        maturity: effMat,
+        priceNote: `선택 기준: ${tagsApplied.join(" · ")} (${p.payTerm} / ${effMat})`
       };
     }
 
     /* ==================== Dual-Mode Data Loader ==================== */
-    const LS_FAV_KEY = "my_insurance_favs_v6";
-    const LS_CUSTOM_KEY = "my_insurance_custom_v6";
+    const LS_FAV_KEY = "my_insurance_favs_v7";
+    const LS_CUSTOM_KEY = "my_insurance_custom_v7";
 
     async function loadInitialData() {
       const isLocalHost = location.hostname === "127.0.0.1" || location.hostname === "localhost";
@@ -1528,9 +1662,12 @@
 
     /* ==================== Categories (2 Rows, 가나다순) & Autocomplete ==================== */
     function getMatchedCategoriesBySynonym(query) {
+      const tokens = (query || "").trim().split(/\s+/).filter(Boolean);
       const out = [];
       for (const [cat, syns] of Object.entries(CATEGORY_SYNONYMS)) {
-        if (matchesKorean(cat, query) || syns.some(s => matchesKorean(s, query))) out.push(cat);
+        if (tokens.some(tok => matchesSingleToken(cat, tok) || syns.some(s => matchesSingleToken(s, tok)))) {
+          out.push(cat);
+        }
       }
       return out;
     }
@@ -1545,9 +1682,9 @@
       return "전체";
     }
 
-    function selectCategory(cat) {
+    function selectCategory(cat, keepFilterOpen = false) {
       state.category = cat;
-      state.filterOpen = false; // 카테고리 바꿀 때도 깔끔하게 접힘 유지!
+      state.filterOpen = keepFilterOpen;
       if (cat !== "전체") {
         state.search = "";
         el.searchInput.value = "";
@@ -1565,7 +1702,7 @@
 
       el.categoryPills.innerHTML = makeLine(CAT_ROW_1) + makeLine(CAT_ROW_2);
       el.categoryPills.querySelectorAll(".cat-pill").forEach(btn => {
-        btn.addEventListener("click", () => selectCategory(btn.dataset.cat));
+        btn.addEventListener("click", () => selectCategory(btn.dataset.cat, false));
       });
     }
 
@@ -1574,6 +1711,21 @@
       if (!query) return [];
       const items = [];
       const seen = new Set();
+
+      if (matchesKoreanQuery("100세 만기 치매 간병", query) && query.includes("100")) {
+        items.push({
+          label: "치매/간병보험 · 100세 만기 전체 보기", type: "만기 필터", typeClass: "cat",
+          action: () => {
+            state.category = "치매/간병보험";
+            state.cond.maturity = "100세 만기";
+            state.search = "";
+            el.searchInput.value = "";
+            el.searchClear.classList.remove("show");
+            renderCategories();
+            renderAll();
+          }
+        });
+      }
 
       for (const cat of getMatchedCategoriesBySynonym(query)) {
         if (!seen.has("cat:" + cat)) {
@@ -1594,7 +1746,7 @@
 
       const insurers = Array.from(new Set(state.products.map(p => p.insurer))).sort();
       for (const ins of insurers) {
-        if (matchesKorean(ins, query) && !seen.has("ins:" + ins)) {
+        if (matchesKoreanQuery(ins, query) && !seen.has("ins:" + ins)) {
           seen.add("ins:" + ins);
           items.push({
             label: ins, type: "보험사", typeClass: "ins",
@@ -1611,7 +1763,7 @@
       }
 
       for (const p of state.products) {
-        if (matchesKorean(p.name, query) && !seen.has("prod:" + p.id)) {
+        if (matchesKoreanQuery(`${p.insurer} ${p.name}`, query) && !seen.has("prod:" + p.id)) {
           seen.add("prod:" + p.id);
           items.push({
             label: `${p.insurer} · ${p.name}`, type: SHORT_CAT_LABELS[p.category] || p.category, typeClass: "",
@@ -1658,7 +1810,7 @@
       });
     }
 
-    /* ==================== Unified Collapsible Filter Renderer (Closed by Default!) ==================== */
+    /* ==================== Unified Collapsible Filter Renderer (Category-Accurate!) ==================== */
     function getActiveFilterSummary(activeCat) {
       const c = state.cond;
       const parts = [];
@@ -1668,6 +1820,19 @@
         if (c.carBig4Only) parts.push("빅4만");
         const isCustom = c.carProperty !== "5억" || c.carOwnCar !== "include" || c.carDriver !== "1인" || c.carAge !== "30~40대" || c.carMileage !== "1만km" || c.carBig4Only;
         return { text: `🚗 ${parts.join(" · ")}`, isCustom };
+      }
+
+      if (activeCat === "운전자보험") {
+        if (c.driverUse !== "자가용") parts.push(c.driverUse);
+        if (c.driverTier !== "표준") parts.push(c.driverTier === "핵심3대" ? "핵심 3대" : "자부상 강화");
+        if (c.age !== null) parts.push(`만 ${c.age}세`);
+        if (c.driverUnder10k) parts.push("1만 원↓");
+        if (c.driverCarLink) parts.push("자보 연계");
+        if (c.driverAge80) parts.push("80세 가능");
+        return {
+          text: parts.length ? `🚘 ${parts.join(" · ")}` : "🎛️ 운전자 필터 · 용도·자부상·나이 (자보 대물·km 이동)",
+          isCustom: parts.length > 0
+        };
       }
 
       if (activeCat === "저축성/연금보험") {
@@ -1680,11 +1845,44 @@
         };
       }
 
+      if (activeCat === "실손보험") {
+        if (c.age !== null) parts.push(`만 ${c.age}세`);
+        if (c.gender !== "기본") parts.push(c.gender);
+        if (c.silsonType !== "전체") parts.push(c.silsonType === "표준" ? "4세대 표준" : "유병자 간편");
+        if (c.directOnly) parts.push("다이렉트");
+        return {
+          text: parts.length ? `🏥 ${parts.join(" · ")}` : "🎛️ 실손 필터 · 나이(65·75세)·성별·유병자 간편",
+          isCustom: parts.length > 0
+        };
+      }
+
+      if (activeCat === "종신보험") {
+        if (c.age !== null) parts.push(`만 ${c.age}세`);
+        if (c.gender !== "기본") parts.push(c.gender);
+        if (c.wholePayTerm !== "전체") parts.push(c.wholePayTerm);
+        if (c.simpleOnly) parts.push("유병자 간편");
+        return {
+          text: parts.length ? `🛡️ ${parts.join(" · ")}` : "🎛️ 종신 필터 · 나이(65·75세)·납입기간(10년/20년)·간편",
+          isCustom: parts.length > 0
+        };
+      }
+
+      if (activeCat === "정기보험") {
+        if (c.age !== null) parts.push(`만 ${c.age}세`);
+        if (c.gender !== "기본") parts.push(c.gender);
+        if (c.termSmoker === "흡연") parts.push("흡연자");
+        if (c.termMaturity !== "전체") parts.push(`${c.termMaturity} 만기`);
+        return {
+          text: parts.length ? `🛡️ ${parts.join(" · ")}` : "🎛️ 정기 필터 · 나이·흡연 여부·만기(10년/20년/60~70세)",
+          isCustom: parts.length > 0
+        };
+      }
+
       if (activeCat === "어린이/태아보험") {
         if (c.childAge !== "기본") parts.push(c.childAge);
-        if (c.childMaturity !== "전체") parts.push(`${c.childMaturity} 만기`);
+        if (c.childMaturity !== "전체") parts.push(c.childMaturity);
         return {
-          text: parts.length ? `👶 ${parts.join(" · ")}` : "🎛️ 맞춤 필터 · 자녀 나이 · 30세/90세 만기",
+          text: parts.length ? `👶 ${parts.join(" · ")}` : "🎛️ 맞춤 필터 · 자녀 나이 · 30세/90세/100세 만기",
           isCustom: parts.length > 0
         };
       }
@@ -1718,21 +1916,38 @@
         };
       }
 
-      // 인보험 공통 (치아, 암, 실손, 건강/종합, 종신, 정기, 치매/간병, 운전자, 전체)
+      // 치매/간병, 암, 건강/종합, 치아, 전체
       if (c.age !== null) parts.push(`만 ${c.age}세`);
       if (c.gender !== "기본") parts.push(c.gender);
+      if (c.maturity !== "전체") parts.push(c.maturity);
       if (c.plan !== "표준") parts.push(activeCat === "치아보험" && c.plan === "강화" ? "임플란트·보철 강화" : `${c.plan}형`);
       if (c.renewal !== "전체") parts.push(c.renewal);
       if (c.simpleOnly) parts.push("유병자 간편");
       if (c.directOnly) parts.push("다이렉트");
 
+      const defaultTitle = activeCat === "치매/간병보험"
+        ? "🎛️ 치매·간병 필터 · 만기(90세/100세)·나이(65·75세)·간편"
+        : (activeCat === "치아보험"
+          ? "🎛️ 치아 필터 · 나이(65·75세)·보존/보철 강화·간편"
+          : "🎛️ 맞춤 필터 · 나이(65·75세)·만기(100세)·보장수준");
+
       return {
-        text: parts.length ? `🎛️ ${parts.join(" · ")}` : "🎛️ 맞춤 필터 · 나이·성별·보장수준별 가격 계산",
+        text: parts.length ? `🎛️ ${parts.join(" · ")}` : defaultTitle,
         isCustom: parts.length > 0
       };
     }
 
-    function renderFilterPanel(activeCat) {
+    function ageRowHtml(c, ages = [[null,"기본"],[30,"30세"],[45,"45세"],[55,"55세"],[65,"65세"],[70,"70세"],[75,"75세"]]) {
+      return `
+        <div class="flt-group">
+          <span class="flt-label">가입 나이</span>
+          <input type="number" id="ageDirectInput" class="age-input" min="15" max="85" placeholder="직접입력" value="${c.age !== null ? c.age : ""}" />
+          ${ages.map(([v,lb]) => `<button class="seg-btn ${c.age===v?"active":""}" data-set-num="age" data-val="${v===null?"":v}">${lb}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function renderFilterPanel(activeCat, currentList) {
       const c = state.cond;
       const summary = getActiveFilterSummary(activeCat);
       el.filterAccSummary.textContent = summary.text;
@@ -1745,6 +1960,12 @@
 
       let inner = "";
       if (activeCat === "자동차보험") {
+        const carList = (currentList || []).filter(x => x.category === "자동차보험");
+        const minM = carList.length ? Math.min(...carList.map(x => x.monthlyPrice)) : 0;
+        const maxM = carList.length ? Math.max(...carList.map(x => x.monthlyPrice)) : 0;
+        const minA = carList.length ? Math.min(...carList.map(x => x.annualPrice || x.monthlyPrice * 12)) : 0;
+        const maxA = carList.length ? Math.max(...carList.map(x => x.annualPrice || x.monthlyPrice * 12)) : 0;
+
         inner = `
           <div class="flt-rows">
             <div class="flt-group"><span class="flt-label">대물 한도</span>
@@ -1766,6 +1987,31 @@
             <div class="flt-group"><span class="flt-label">추가 필터</span>
               <button class="seg-btn ${c.carBig4Only?"chip-on":""}" data-toggle="carBig4Only">${c.carBig4Only?"✓ ":""}빅4 대형사만</button>
             </div>
+            ${carList.length ? `<div class="car-live-strip">📊 선택 조건 예상 범위: 월 ${formatWon(minM)} ~ ${formatWon(maxM)} (연 ${formatMan(minA)} ~ ${formatMan(maxA)}원)</div>` : ""}
+          </div>
+        `;
+      } else if (activeCat === "운전자보험") {
+        inner = `
+          <div class="flt-rows">
+            <div class="flt-cross-tip">
+              <span>🚗 대물 한도 · 자차 포함/제외 · 주행거리(km) 조건은 자동차보험에서 설정합니다.</span>
+              <button type="button" class="flt-cross-btn" id="btnJumpCarFilter">자동차보험 조건 열기 →</button>
+            </div>
+            <div class="flt-group"><span class="flt-label">운전 용도</span>
+              <button class="seg-btn ${c.driverUse==="자가용"?"active":""}" data-set="driverUse" data-val="자가용">자가용</button>
+              <button class="seg-btn ${c.driverUse==="영업용"?"active":""}" data-set="driverUse" data-val="영업용">영업용(택시·화물)</button>
+            </div>
+            <div class="flt-group"><span class="flt-label">담보 구성</span>
+              <button class="seg-btn ${c.driverTier==="핵심3대"?"active":""}" data-set="driverTier" data-val="핵심3대">핵심 3대(형사·변호사·벌금)</button>
+              <button class="seg-btn ${c.driverTier==="표준"?"active":""}" data-set="driverTier" data-val="표준">표준(자부상 포함)</button>
+              <button class="seg-btn ${c.driverTier==="자부상강화"?"active":""}" data-set="driverTier" data-val="자부상강화">자부상·상해 강화</button>
+            </div>
+            ${ageRowHtml(c, [[null,"기본"],[30,"30세"],[45,"45세"],[55,"55세"],[65,"65세"],[75,"75세"],[80,"80세"]])}
+            <div class="flt-group"><span class="flt-label">조건 필터</span>
+              <button class="seg-btn ${c.driverUnder10k?"chip-on":""}" data-toggle="driverUnder10k">${c.driverUnder10k?"✓ ":""}월 1만 원 미만</button>
+              <button class="seg-btn ${c.driverCarLink?"chip-on":""}" data-toggle="driverCarLink">${c.driverCarLink?"✓ ":""}자보 연계할인</button>
+              <button class="seg-btn ${c.driverAge80?"chip-on":""}" data-toggle="driverAge80">${c.driverAge80?"✓ ":""}80세 고령운전</button>
+            </div>
           </div>
         `;
       } else if (activeCat === "저축성/연금보험") {
@@ -1782,6 +2028,53 @@
             </div>
           </div>
         `;
+      } else if (activeCat === "실손보험") {
+        inner = `
+          <div class="flt-rows">
+            ${ageRowHtml(c)}
+            <div class="flt-group"><span class="flt-label">성별</span>
+              ${["기본","남성","여성"].map(v => `<button class="seg-btn ${c.gender===v?"active":""}" data-set="gender" data-val="${v}">${v}</button>`).join("")}
+            </div>
+            <div class="flt-group"><span class="flt-label">실손 유형</span>
+              ${[["전체","전체"],["표준","4세대 표준실손"],["유병자","유병자 간편실손(75세)"]].map(([v,lb]) => `<button class="seg-btn ${c.silsonType===v?"active":""}" data-set="silsonType" data-val="${v}">${lb}</button>`).join("")}
+            </div>
+            <div class="flt-group"><span class="flt-label">가입 채널</span>
+              <button class="seg-btn ${c.directOnly?"chip-on":""}" data-toggle="directOnly">${c.directOnly?"✓ ":""}다이렉트만</button>
+            </div>
+          </div>
+        `;
+      } else if (activeCat === "종신보험") {
+        inner = `
+          <div class="flt-rows">
+            ${ageRowHtml(c)}
+            <div class="flt-group"><span class="flt-label">성별</span>
+              ${["기본","남성","여성"].map(v => `<button class="seg-btn ${c.gender===v?"active":""}" data-set="gender" data-val="${v}">${v}</button>`).join("")}
+            </div>
+            <div class="flt-group"><span class="flt-label">납입 기간</span>
+              ${["전체","10년납","20년납"].map(v => `<button class="seg-btn ${c.wholePayTerm===v?"active":""}" data-set="wholePayTerm" data-val="${v}">${v}</button>`).join("")}
+            </div>
+            <div class="flt-group"><span class="flt-label">조건 필터</span>
+              <button class="seg-btn ${c.simpleOnly?"chip-on":""}" data-toggle="simpleOnly">${c.simpleOnly?"✓ ":""}유병자 간편심사</button>
+              <button class="seg-btn ${c.directOnly?"chip-on":""}" data-toggle="directOnly">${c.directOnly?"✓ ":""}다이렉트만</button>
+            </div>
+          </div>
+        `;
+      } else if (activeCat === "정기보험") {
+        inner = `
+          <div class="flt-rows">
+            ${ageRowHtml(c, [[null,"기본"],[30,"30세"],[40,"40세"],[50,"50세"],[60,"60세"],[65,"65세"]])}
+            <div class="flt-group"><span class="flt-label">성별</span>
+              ${["기본","남성","여성"].map(v => `<button class="seg-btn ${c.gender===v?"active":""}" data-set="gender" data-val="${v}">${v}</button>`).join("")}
+            </div>
+            <div class="flt-group"><span class="flt-label">흡연 여부</span>
+              <button class="seg-btn ${c.termSmoker==="비흡연"?"active":""}" data-set="termSmoker" data-val="비흡연">비흡연(건강체)</button>
+              <button class="seg-btn ${c.termSmoker==="흡연"?"active":""}" data-set="termSmoker" data-val="흡연">흡연자(+36%)</button>
+            </div>
+            <div class="flt-group"><span class="flt-label">만기 선택</span>
+              ${["전체","10년","20년","60~70세"].map(v => `<button class="seg-btn ${c.termMaturity===v?"active":""}" data-set="termMaturity" data-val="${v}">${v==="전체"?"전체":v+" 만기"}</button>`).join("")}
+            </div>
+          </div>
+        `;
       } else if (activeCat === "어린이/태아보험") {
         inner = `
           <div class="flt-rows">
@@ -1789,7 +2082,7 @@
               ${["기본","태아","1세","5세","10세","25세"].map(v => `<button class="seg-btn ${c.childAge===v?"active":""}" data-set="childAge" data-val="${v}">${v==="25세"?"25세(어른이)":v}</button>`).join("")}
             </div>
             <div class="flt-group"><span class="flt-label">만기 선택</span>
-              ${["전체","30세","90세"].map(v => `<button class="seg-btn ${c.childMaturity===v?"active":""}" data-set="childMaturity" data-val="${v}">${v==="전체"?"전체":v+" 만기"}</button>`).join("")}
+              ${["전체","30세 만기","90세 만기","100세 만기"].map(v => `<button class="seg-btn ${c.childMaturity===v?"active":""}" data-set="childMaturity" data-val="${v}">${v}</button>`).join("")}
             </div>
           </div>
         `;
@@ -1831,31 +2124,32 @@
           </div>
         `;
       } else {
-        // 인보험 공통 (치아, 암, 실손, 건강/종합, 종신, 정기, 치매/간병, 운전자, 전체)
+        // 치매/간병, 암, 건강/종합, 치아, 전체
         const isDental = activeCat === "치아보험";
+        const isCare = activeCat === "치매/간병보험";
+        const showMaturityRow = isCare || activeCat === "암보험" || activeCat === "건강/종합보험" || activeCat === "전체";
+        const matOptions = isCare
+          ? ["전체","90세 만기","100세 만기","종신","10년 갱신"]
+          : ["전체","80세 만기","90세 만기","100세 만기","10년 갱신"];
         const planBtns = isDental
           ? [["실속","보존 실속"],["표준","표준"],["강화","임플란트·보철 강화"]]
           : [["실속","실속형"],["표준","표준형"],["강화","고급·강화형"]];
+
         inner = `
           <div class="flt-rows">
-            <div class="flt-group">
-              <span class="flt-label">가입 나이</span>
-              <input type="number" id="ageDirectInput" class="age-input" min="15" max="85" placeholder="직접입력" value="${c.age !== null ? c.age : ""}" />
-              ${[[null,"기본"],[30,"30세"],[45,"45세"],[55,"55세"],[64,"64세"],[70,"70세"]].map(([v,lb]) => `<button class="seg-btn ${c.age===v?"active":""}" data-set-num="age" data-val="${v===null?"":v}">${lb}</button>`).join("")}
-            </div>
-            <div class="flt-group">
-              <span class="flt-label">성별</span>
+            ${ageRowHtml(c)}
+            <div class="flt-group"><span class="flt-label">성별</span>
               ${["기본","남성","여성"].map(v => `<button class="seg-btn ${c.gender===v?"active":""}" data-set="gender" data-val="${v}">${v}</button>`).join("")}
             </div>
-            <div class="flt-group">
-              <span class="flt-label">${isDental ? "치아 플랜" : "보장 수준"}</span>
+            ${showMaturityRow ? `
+            <div class="flt-group"><span class="flt-label">만기 선택</span>
+              ${matOptions.map(v => `<button class="seg-btn ${c.maturity===v?"active":""}" data-set="maturity" data-val="${v}">${v}</button>`).join("")}
+            </div>` : ""}
+            <div class="flt-group"><span class="flt-label">${isDental ? "치아 플랜" : "보장 수준"}</span>
               ${planBtns.map(([v,lb]) => `<button class="seg-btn ${c.plan===v?"active":""}" data-set="plan" data-val="${v}">${lb}</button>`).join("")}
             </div>
-            <div class="flt-group">
-              <span class="flt-label">조건 필터</span>
-              ${activeCat !== "실손보험" ? `
-                <button class="seg-btn ${c.renewal==="비갱신"?"chip-on":""}" data-toggle-val="renewal" data-val="비갱신">${c.renewal==="비갱신"?"✓ ":""}비갱신만</button>
-              ` : ""}
+            <div class="flt-group"><span class="flt-label">조건 필터</span>
+              <button class="seg-btn ${c.renewal==="비갱신"?"chip-on":""}" data-toggle-val="renewal" data-val="비갱신">${c.renewal==="비갱신"?"✓ ":""}비갱신만</button>
               <button class="seg-btn ${c.simpleOnly?"chip-on":""}" data-toggle="simpleOnly">${c.simpleOnly?"✓ ":""}유병자 간편심사</button>
               <button class="seg-btn ${c.directOnly?"chip-on":""}" data-toggle="directOnly">${c.directOnly?"✓ ":""}다이렉트만</button>
             </div>
@@ -1866,12 +2160,16 @@
       el.filterAccBody.innerHTML = `
         ${inner}
         <div class="flt-foot">
-          <span class="flt-hint">※ 나이·보장 수준을 바꾸면 예상 보험료가 실시간 재계산됩니다.</span>
+          <span class="flt-hint">※ 나이·만기·보장 조건을 바꾸면 예상 보험료가 실시간 재계산됩니다.</span>
           <button type="button" class="flt-reset-btn" id="btnResetCond">🔄 조건 초기화</button>
         </div>
       `;
 
-      // Bind panel controls
+      const jumpCarBtn = document.getElementById("btnJumpCarFilter");
+      if (jumpCarBtn) {
+        jumpCarBtn.addEventListener("click", () => selectCategory("자동차보험", true));
+      }
+
       const ageInput = document.getElementById("ageDirectInput");
       if (ageInput) {
         ageInput.addEventListener("change", () => {
@@ -1950,9 +2248,17 @@
       });
     }
 
+    function matchesMaturityCondition(p, wantMat) {
+      if (!wantMat || wantMat === "전체") return true;
+      const supp = p.supportedMaturities || [p.maturity];
+      if (wantMat === "10년 갱신") {
+        return !p.tags?.nonRenewal && (p.payTerm.includes("10년 갱신") || p.maturity.includes("10년"));
+      }
+      return supp.some(m => m === wantMat || m.includes(wantMat));
+    }
+
     function getFilteredProducts(activeCat) {
       const q = state.search.trim();
-      const matchedCats = q ? getMatchedCategoriesBySynonym(q) : [];
       const c = state.cond;
 
       const filtered = state.products
@@ -1964,18 +2270,40 @@
             const kwText = (p.keywords || []).join(" ");
             const ftText = (p.featureTags || []).join(" ");
             const usText = (p.uniqueStrengths || []).join(" ");
-            const combined = `${p.category} ${p.insurer} ${p.name} ${p.summary} ${kwText} ${ftText} ${usText}`;
-            if (!matchesKorean(combined, q) && !matchedCats.includes(p.category)) return false;
+            const matText = (p.supportedMaturities || [p.maturity]).join(" ");
+            const catSyns = (CATEGORY_SYNONYMS[p.category] || []).join(" ");
+            const combined = `${p.category} ${catSyns} ${p.insurer} ${p.name} ${p.summary} ${p.maturity} ${matText} ${kwText} ${ftText} ${usText}`;
+            if (!matchesKoreanQuery(combined, q)) return false;
           }
 
           // Category-specific filter checks
           if (p.category === "자동차보험") {
             if (c.carBig4Only && !(p.featureTags || []).includes("빅4 대형보상망")) return false;
+          } else if (p.category === "운전자보험") {
+            if (c.age !== null && p.maxJoinAge < c.age) return false;
+            if (c.driverUnder10k && p.monthlyPrice >= 10000) return false;
+            if (c.driverCarLink && !(p.featureTags || []).includes("자보 연계할인")) return false;
+            if (c.driverAge80 && p.maxJoinAge < 80) return false;
           } else if (p.category === "저축성/연금보험") {
             if (c.savSubType !== "전체" && p.savingsInfo?.subType !== c.savSubType) return false;
             if (c.savPayTerm !== "전체" && p.payTerm !== c.savPayTerm) return false;
+          } else if (p.category === "실손보험") {
+            if (c.age !== null && p.maxJoinAge < c.age) return false;
+            if (c.silsonType === "표준" && p.tags?.simpleReview) return false;
+            if (c.silsonType === "유병자" && !p.tags?.simpleReview) return false;
+            if (c.directOnly && !p.tags?.direct) return false;
+          } else if (p.category === "종신보험") {
+            if (c.age !== null && p.maxJoinAge < c.age) return false;
+            if (c.wholePayTerm !== "전체" && p.payTerm !== c.wholePayTerm) return false;
+            if (c.simpleOnly && !p.tags?.simpleReview) return false;
+            if (c.directOnly && !p.tags?.direct) return false;
+          } else if (p.category === "정기보험") {
+            if (c.age !== null && p.maxJoinAge < c.age) return false;
+            if (c.termMaturity === "10년" && !p.maturity.includes("10년")) return false;
+            if (c.termMaturity === "20년" && !p.maturity.includes("20년")) return false;
+            if (c.termMaturity === "60~70세" && !p.maturity.includes("60세") && !p.maturity.includes("70세")) return false;
           } else if (p.category === "어린이/태아보험") {
-            if (c.childMaturity !== "전체" && !p.maturity.includes(c.childMaturity)) return false;
+            if (c.childMaturity !== "전체" && !matchesMaturityCondition(p, c.childMaturity)) return false;
             if (c.childAge === "태아" && !p.name.includes("태아")) return false;
             if (c.childAge === "25세" && p.maxJoinAge < 25) return false;
           } else if (p.category === "화재/주택보험") {
@@ -1989,8 +2317,9 @@
             if (c.petSpecies === "반려견" && !(p.featureTags || []).includes("반려견 전용")) return false;
             if (c.petSpecies === "반려묘" && !(p.featureTags || []).includes("반려묘 전용")) return false;
           } else {
-            // 인보험 공통 필터
+            // 치매/간병, 암, 건강/종합, 치아
             if (c.age !== null && p.maxJoinAge < c.age) return false;
+            if (c.maturity !== "전체" && !matchesMaturityCondition(p, c.maturity)) return false;
             if (c.renewal === "비갱신" && !p.tags?.nonRenewal) return false;
             if (c.simpleOnly && !p.tags?.simpleReview) return false;
             if (c.directOnly && !p.tags?.direct) return false;
@@ -2098,9 +2427,9 @@
       const activeCat = getActiveViewCategory();
       const isSavView = activeCat === "저축성/연금보험";
 
-      renderFilterPanel(activeCat);
-
       const list = getFilteredProducts(activeCat);
+      renderFilterPanel(activeCat, list);
+
       el.btnFavFilter.classList.toggle("fav-on", state.onlyFavorites);
       el.btnFavFilter.innerHTML = `${state.onlyFavorites ? "★" : "☆"} <span id="favCount">${state.favorites.size}</span>`;
 
@@ -2108,12 +2437,14 @@
       const topRecId = (state.sort === "recommendDesc" && list.length > 1) ? list[0].id : null;
 
       el.resultCount.innerHTML = `총 <strong>${list.length}</strong>개${state.onlyFavorites ? " (즐겨찾기)" : ""}`;
-      el.ageFilteredNote.textContent = (!NON_AGE_CATEGORIES.has(activeCat) && state.cond.age !== null)
-        ? `만 ${state.cond.age}세 가입 가능 상품`
-        : "";
+
+      const noteParts = [];
+      if (!NON_AGE_CATEGORIES.has(activeCat) && state.cond.age !== null) noteParts.push(`만 ${state.cond.age}세 가입가능`);
+      if (state.cond.maturity !== "전체" && (MATURITY_CATEGORIES.has(activeCat) || activeCat === "전체")) noteParts.push(state.cond.maturity);
+      el.ageFilteredNote.textContent = noteParts.join(" · ");
 
       if (!list.length) {
-        el.cardGrid.innerHTML = `<div class="empty-state">선택한 나이·조건에 맞는 보험 상품이 없습니다.<br><span style="font-size:12px;">필터를 열어 조건을 완화하거나 초기화해 보세요.</span></div>`;
+        el.cardGrid.innerHTML = `<div class="empty-state">선택한 나이·만기·조건에 맞는 보험 상품이 없습니다.<br><span style="font-size:12px;">필터를 열어 조건을 완화하거나 초기화해 보세요.</span></div>`;
       } else {
         el.cardGrid.innerHTML = list.map(p => {
           const isCheapest = cheapestPrice !== null && p.monthlyPrice === cheapestPrice;
@@ -2297,15 +2628,25 @@
           `;
         }
 
-        const fourthSpec = NON_AGE_CATEGORIES.has(p.category)
-          ? `<div class="spec-box"><div class="spec-label">보장 기간</div><div class="spec-val" style="font-size:12px;">${escapeHtml(p.maturity)}</div></div>`
-          : `<div class="spec-box"><div class="spec-label">가입 가능 연령</div><div class="spec-val">최대 ${p.maxJoinAge}세</div></div>`;
+        const suppMatText = (raw.supportedMaturities && raw.supportedMaturities.length > 1)
+          ? `<div style="font-size:11.5px; color:#334155; margin-bottom:8px;"><strong>📅 선택 가능 만기:</strong> ${raw.supportedMaturities.map(escapeHtml).join(" / ")}</div>`
+          : "";
+
+        let fourthSpec;
+        if (p.category === "펫보험") {
+          fourthSpec = `<div class="spec-box"><div class="spec-label">가입 가능(펫)</div><div class="spec-val" style="font-size:12px;">만 ${p.maxJoinAge}세까지</div></div>`;
+        } else if (NON_AGE_CATEGORIES.has(p.category)) {
+          fourthSpec = `<div class="spec-box"><div class="spec-label">보장 기간</div><div class="spec-val" style="font-size:12px;">${escapeHtml(p.maturity)}</div></div>`;
+        } else {
+          fourthSpec = `<div class="spec-box"><div class="spec-label">가입 가능 연령</div><div class="spec-val">최대 ${p.maxJoinAge}세</div></div>`;
+        }
 
         el.detailBody.innerHTML = `
           <p style="margin:0 0 8px; color:#334155; font-weight:700; font-size:13px;">${escapeHtml(p.summary)}</p>
           <div style="font-size:11.5px; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:6px 9px; margin-bottom:9px; font-weight:600;">
             📌 ${escapeHtml(p.priceNote || "표준 기준")}
           </div>
+          ${suppMatText}
           ${uniqueHtml}
 
           <div class="spec-grid">
@@ -2384,7 +2725,7 @@
       el.detailModal.classList.add("open");
     }
 
-    /* ==================== Comparison Analysis (Unique Insurer Strengths + Highest Score Always Left!) ==================== */
+    /* ==================== Comparison Analysis ==================== */
     function analyzeSavingsCompared(items) {
       const w = SAVINGS_WEIGHT_PRESETS[state.weightMode] || SAVINGS_WEIGHT_PRESETS.balanced;
       const effs = items.map(x => x.savingsInfo.effectiveAnnualRate + (x.savingsInfo.taxCreditTotal > 0 ? 1.4 : 0));
@@ -2463,7 +2804,6 @@
         const popPts = p.popularityScore || 75;
         const totalScore = Math.round(pricePts * weights.price + covPts * weights.coverage + popPts * weights.pop);
 
-        // ★ 고유 특장점만 표시! (각 보험사만의 실제 차별점)
         const uniquePros = (p.uniqueStrengths && p.uniqueStrengths.length)
           ? p.uniqueStrengths.slice(0, 2)
           : [p.summary];
@@ -2484,7 +2824,6 @@
         };
       });
 
-      // ★ 무조건 점수가 높은 순으로 정렬 (1위가 항상 맨 왼쪽!)
       const sorted = [...rawList].sort((a, b) => b.totalScore - a.totalScore || a.product.monthlyPrice - b.product.monthlyPrice);
       const first = sorted[0];
       const second = sorted[1];
@@ -2676,7 +3015,7 @@
                     <td>
                       <strong style="color:${a.product.monthlyPrice === minP ? "#059669" : "#0f172a"};">월 ${formatWon(a.product.monthlyPrice)}</strong>
                       ${a.product.annualPrice ? `<div style="font-size:10px;color:#475569;font-weight:700;">(연 ${formatWon(a.product.annualPrice)})</div>` : ""}
-                      <div style="font-size:9.5px;color:#64748b;">${escapeHtml((a.product.priceNote || "").replace("선택 기준: ", "").replace("기준: ", "").slice(0, 26))}</div>
+                      <div style="font-size:9.5px;color:#64748b;">${escapeHtml((a.product.priceNote || "").replace("선택 기준: ", "").replace("기준: ", "").slice(0, 28))}</div>
                     </td>
                   `).join("")}
                 </tr>
@@ -2746,15 +3085,20 @@
 
     el.filterAccHeader.addEventListener("click", () => {
       state.filterOpen = !state.filterOpen;
-      renderFilterPanel(getActiveViewCategory());
+      renderAll();
     });
 
     el.searchInput.addEventListener("input", () => {
       state.search = el.searchInput.value;
       el.searchClear.classList.toggle("show", !!state.search);
       if (state.search.trim() && state.category !== "전체") {
-        state.category = "전체";
-        renderCategories();
+        // Keep current category if user is searching within it (e.g. searching "100세" inside 치매/간병!)
+        // Only jump to 전체 if the query matches an explicit OTHER category synonym
+        const matched = getMatchedCategoriesBySynonym(state.search);
+        if (matched.length === 1 && matched[0] !== state.category) {
+          state.category = "전체";
+          renderCategories();
+        }
       }
       renderAutocomplete();
       renderAll();
@@ -2830,6 +3174,7 @@
         return;
       }
       const summaryVal = fd.get("summary") || "직접 입력한 실제 맞춤 견적";
+      const matVal = fd.get("maturity") || "직접 입력";
       const payload = {
         category: fd.get("category"),
         insurer: fd.get("insurer"),
@@ -2837,7 +3182,8 @@
         monthlyPrice: Number(fd.get("monthlyPrice")),
         coverageScore: Number(fd.get("coverageScore") || 88),
         refundRate10y: 0,
-        maturity: fd.get("maturity") || "직접 입력",
+        maturity: matVal,
+        supportedMaturities: [matVal],
         payTerm: "직접 입력",
         summary: summaryVal,
         uniqueStrengths: [summaryVal, "사용자가 직접 산출한 실제 견적"],
