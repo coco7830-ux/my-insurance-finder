@@ -1,7 +1,7 @@
 {
   "name": "내 맞춤 보험 찾기",
   "short_name": "맞춤보험찾기",
-  "description": "국내 42개 보험사 추천순·최저가·한눈에 비교 앱 v5",
+  "description": "국내 42개 보험사 많이 가입한 순·나이별 가격 계산·특장점 비교 앱 v6",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f6fa",
