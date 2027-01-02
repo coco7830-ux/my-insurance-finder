@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>내 맞춤 보험 찾기 v7</title>
+  <title>내 맞춤 보험 찾기 v8</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="맞춤보험찾기" />
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f3f5f9;
       --surface: #ffffff;
       --surface-soft: #f1f5f9;
-      --border: #e2e8f0;
+      --border: #e5eaf1;
       --border-strong: #cbd5e1;
       --text: #0f172a;
       --text-sub: #475569;
@@ -25,16 +25,19 @@
       --primary-hover: #1d4ed8;
       --primary-soft: #eff6ff;
       --primary-border: #bfdbfe;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
       --success: #059669;
       --success-soft: #ecfdf5;
       --warn: #d97706;
       --warn-soft: #fffbeb;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.18);
-      --radius: 12px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.20);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
@@ -43,108 +46,103 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 1.45;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input, select { font-family: inherit; }
 
-    /* ==================== Topbar ==================== */
+    /* ==================== Clean Topbar (No Cramping / Zero Clipping) ==================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top);
     }
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 7px 10px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .brand-icon-btn {
+    .brand-btn {
       border: none;
       background: transparent;
       padding: 0;
       cursor: pointer;
-      flex-shrink: 0;
       display: flex;
       align-items: center;
+      gap: 9px;
+      min-width: 0;
+      text-align: left;
     }
     .brand-logo {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       object-fit: cover;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.18);
-    }
-
-    .sort-tabs {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      padding: 1px 0;
-    }
-    .sort-tabs::-webkit-scrollbar { display: none; }
-    .sort-tab {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text-sub);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.16);
       flex-shrink: 0;
-      transition: all 0.12s;
     }
-    .sort-tab:hover { background: #e2e8f0; color: var(--text); }
-    .sort-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
-    }
-    .sort-tab.pop.active { background: #ea580c; border-color: #ea580c; }
-
-    .top-mini-actions {
+    .brand-text {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.4px;
+      white-space: nowrap;
+    }
+    .brand-count-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
     .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      height: 32px;
-      padding: 0 8px;
+      gap: 4px;
+      height: 33px;
+      padding: 0 11px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text-sub);
-      border-radius: 8px;
-      font-size: 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.12s;
     }
-    .icon-btn:hover { background: var(--surface-soft); }
+    .icon-btn:hover { background: var(--surface-soft); color: var(--text); }
     .icon-btn.fav-on { background: var(--warn-soft); border-color: #fcd34d; color: #b45309; }
+    .icon-btn.add-btn { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
 
     .btn {
       display: inline-flex;
@@ -154,9 +152,9 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -170,87 +168,95 @@
 
     /* ==================== Main Container ==================== */
     .container {
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 8px 10px calc(92px + env(safe-area-inset-bottom));
+      padding: 10px 12px calc(104px + env(safe-area-inset-bottom));
     }
 
-    /* Search + Compact 2-Row 가나다 Category Tabs */
-    .search-cat-box {
+    /* ==================== Search + Uniform Category Card ==================== */
+    .control-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 8px 9px;
+      padding: 11px;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 7px;
+      margin-bottom: 9px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 10px;
     }
 
     .search-wrap { position: relative; width: 100%; }
     .search-input {
       width: 100%;
-      height: 35px;
-      padding: 0 32px 0 32px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 9px;
-      font-size: 13px;
+      height: 40px;
+      padding: 0 36px 0 36px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 11px;
+      font-size: 13.5px;
       color: var(--text);
-      background: #fff;
+      background: #f8fafc;
       outline: none;
+      transition: all 0.14s;
     }
     .search-input:focus {
+      background: #fff;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
     .search-icon {
       position: absolute;
-      left: 10px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 14px;
       pointer-events: none;
     }
     .search-clear {
       position: absolute;
-      right: 8px;
+      right: 9px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: transparent;
-      color: var(--text-muted);
+      background: #e2e8f0;
+      color: #475569;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 11px;
+      font-weight: 800;
       display: none;
-      padding: 2px 5px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
     }
-    .search-clear.show { display: block; }
+    .search-clear.show { display: inline-flex; }
 
     .autocomplete-box {
       position: absolute;
-      top: calc(100% + 4px);
+      top: calc(100% + 5px);
       left: 0;
       right: 0;
       background: #fff;
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      border-radius: 12px;
       box-shadow: var(--shadow-md);
       z-index: 65;
-      max-height: 260px;
+      max-height: 270px;
       overflow-y: auto;
       display: none;
     }
     .autocomplete-box.open { display: block; }
     .ac-item {
-      padding: 8px 11px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: 13px;
       border-bottom: 1px solid #f1f5f9;
     }
     .ac-item:last-child { border-bottom: none; }
@@ -258,7 +264,7 @@
     .ac-type {
       font-size: 10.5px;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--surface-soft);
       color: var(--text-sub);
@@ -267,59 +273,57 @@
     .ac-type.cat { background: #dbeafe; color: #1d4ed8; }
     .ac-type.ins { background: #e0e7ff; color: #4338ca; }
 
-    /* Guaranteed 2-Row Compact Category Grid (가나다순) */
-    .cat-2row-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .cat-line {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      width: 100%;
+    /* Symmetric Grid Category Tabs (5x3 on mobile, 8+7 on desktop) */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
     }
     .cat-pill {
-      flex: 1 1 auto;
-      border: 1px solid var(--border);
+      border: 1px solid #e6ebf2;
       background: #f8fafc;
       color: var(--text-sub);
-      padding: 5px 3px;
-      border-radius: 8px;
-      font-size: 11.8px;
+      height: 32px;
+      padding: 0 4px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       text-align: center;
       transition: all 0.12s;
       letter-spacing: -0.35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       min-width: 0;
     }
-    .cat-pill:hover { background: #e2e8f0; color: var(--text); }
+    .cat-pill:hover { background: #e8eef6; color: var(--text); }
     .cat-pill.active {
       background: var(--text);
       border-color: var(--text);
       color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
     }
 
-    /* ==================== Collapsible Filter & Real-Time Condition Drawer (Closed by Default!) ==================== */
+    /* ==================== Collapsible Filter Accordion ==================== */
     .filter-accordion {
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1.5px solid #93c5fd;
-      border-radius: 10px;
-      margin-bottom: 8px;
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 13px;
+      margin-bottom: 9px;
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
     .filter-accordion.has-custom {
-      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      background: #f8fbff;
       border-color: #3b82f6;
     }
     .filter-acc-header {
       width: 100%;
       border: none;
-      background: transparent;
-      padding: 8px 11px;
+      background: linear-gradient(90deg, #f0f7ff 0%, #ffffff 100%);
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -335,7 +339,7 @@
       flex: 1;
     }
     .filter-acc-summary {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #1e3a8a;
       white-space: nowrap;
@@ -347,7 +351,7 @@
       font-weight: 800;
       color: #fff;
       background: #2563eb;
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -356,9 +360,9 @@
       font-size: 11.5px;
       font-weight: 800;
       color: #2563eb;
-      background: #fff;
+      background: #eff6ff;
       border: 1px solid #bfdbfe;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -366,37 +370,22 @@
 
     .filter-acc-body {
       display: none;
-      padding: 9px 11px 11px;
-      border-top: 1px dashed #bfdbfe;
+      padding: 10px 12px 12px;
+      border-top: 1px dashed #cbd5e1;
       background: #ffffff;
     }
     .filter-accordion.open .filter-acc-body { display: block; }
 
-    .flt-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .flt-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .flt-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #334155;
-      min-width: 56px;
-      white-space: nowrap;
-    }
+    .flt-rows { display: flex; flex-direction: column; gap: 9px; }
+    .flt-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .flt-label { font-size: 11.8px; font-weight: 800; color: #334155; min-width: 58px; white-space: nowrap; }
     .age-input {
-      width: 60px;
-      height: 27px;
-      padding: 0 5px;
+      width: 64px;
+      height: 29px;
+      padding: 0 6px;
       border: 1.5px solid #93c5fd;
-      border-radius: 6px;
-      font-size: 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #1d4ed8;
       text-align: center;
@@ -408,24 +397,16 @@
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
-      font-size: 11.2px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
+      padding: 5px 9px;
+      border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
     .seg-btn:hover { background: #e2e8f0; }
-    .seg-btn.active {
-      background: #2563eb;
-      border-color: #2563eb;
-      color: #fff;
-    }
-    .seg-btn.chip-on {
-      background: #eff6ff;
-      border-color: #2563eb;
-      color: #1d4ed8;
-    }
+    .seg-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .seg-btn.chip-on { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
     .flt-cross-tip {
       display: flex;
       align-items: center;
@@ -434,31 +415,29 @@
       flex-wrap: wrap;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 11.2px;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11.5px;
       color: #1e3a8a;
       font-weight: 700;
-      margin-bottom: 2px;
     }
     .flt-cross-btn {
       border: none;
       background: #2563eb;
       color: #fff;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .flt-cross-btn:hover { background: #1d4ed8; }
     .car-live-strip {
       background: #f0fdf4;
       border: 1px solid #86efac;
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
       color: #14532d;
       font-weight: 700;
     }
@@ -467,97 +446,190 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid #f1f5f9;
-      margin-top: 2px;
+      margin-top: 4px;
     }
     .flt-hint { font-size: 11px; color: #64748b; font-weight: 600; }
     .flt-reset-btn {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #475569;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
     }
-    .flt-reset-btn:hover { background: #e2e8f0; color: #0f172a; }
 
-    /* Minimal Count Bar */
+    /* ==================== Dedicated Sort Strip & Result Toolbar ==================== */
+    .sort-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 1px 8px;
+    }
+    .sort-strip::-webkit-scrollbar { display: none; }
+    .sort-tab {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.12s;
+      box-shadow: var(--shadow-xs);
+    }
+    .sort-tab:hover { background: #f1f5f9; color: var(--text); }
+    .sort-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.24);
+    }
+    .sort-tab.pop.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.25);
+    }
+
     .result-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 2px 2px 7px;
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 700;
-      gap: 6px;
+      margin: 0 2px 8px;
+      gap: 8px;
     }
-    .result-bar strong { color: var(--primary); }
+    .result-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .result-count {
+      font-size: 12.8px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .result-count strong { color: var(--primary); font-weight: 900; }
     .age-filtered-note {
       font-size: 11px;
-      color: #059669;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 2px 7px;
+      border-radius: 999px;
       font-weight: 700;
+      display: none;
+    }
+    .age-filtered-note.show { display: inline-block; }
+
+    .view-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: #e9eef5;
+      padding: 2px;
+      border-radius: 9px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.2px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .view-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
     }
 
-    /* ==================== 2-Column Compact Card Grid ==================== */
+    /* ==================== Cards (Spacious 1-Column List OR Clean Multi-Column Grid) ==================== */
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .card-grid.mode-list {
+      grid-template-columns: 1fr;
       gap: 9px;
     }
+    .card-grid.mode-grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 10px 9px;
+      border-radius: 14px;
+      padding: 13px 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
-      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
       min-width: 0;
     }
     .card:hover { border-color: var(--primary-border); box-shadow: var(--shadow-sm); }
     .card.in-compare {
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
-      background: #fcfdff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      background: #fafcff;
     }
 
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
+      gap: 6px;
     }
     .card-badges {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 5px;
       min-width: 0;
-      overflow: hidden;
+      flex-wrap: wrap;
     }
     .badge-ins {
-      font-size: 10.5px;
+      font-size: 11.2px;
       font-weight: 800;
-      color: #1e3a8a;
+      color: #1e40af;
       background: #eff6ff;
-      padding: 2px 6px;
-      border-radius: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 92px;
+    }
+    .badge-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
     }
     .badge-hl {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 5px;
+      padding: 2px 7px;
+      border-radius: 6px;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -569,102 +641,121 @@
     .fav-btn {
       border: none;
       background: transparent;
-      font-size: 15px;
+      font-size: 18px;
       line-height: 1;
       cursor: pointer;
       color: #cbd5e1;
-      padding: 0 1px;
+      padding: 0 2px;
       flex-shrink: 0;
     }
     .fav-btn.active { color: #f59e0b; }
 
     .card-name {
-      font-size: 12.8px;
+      font-size: 14.8px;
       font-weight: 800;
       color: var(--text);
       margin: 0;
-      line-height: 1.32;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 33px;
-      letter-spacing: -0.2px;
+      line-height: 1.35;
+      letter-spacing: -0.3px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .payterm-inline {
       color: #047857;
       font-weight: 800;
-      font-size: 11.5px;
-      margin-left: 2px;
+      font-size: 12.5px;
+      margin-left: 3px;
     }
 
-    .card-price-block {
-      padding-top: 4px;
+    .card-summary {
+      font-size: 12.2px;
+      color: var(--text-sub);
+      margin: 0;
+      line-height: 1.4;
+      word-break: keep-all;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-bottom {
+      margin-top: 4px;
+      padding-top: 8px;
       border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-col {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
     .card-price-main {
-      font-size: 16px;
+      font-size: 17.5px;
       font-weight: 900;
       color: var(--primary);
-      letter-spacing: -0.4px;
+      letter-spacing: -0.45px;
       line-height: 1.15;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      flex-wrap: wrap;
     }
-    .card-price-main span {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-right: 2px;
+    .price-unit {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+    .price-unit.onetime {
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 10.5px;
     }
     .card-price-sub {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-      line-height: 1.25;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .card-price-sub.sav-yield { color: #059669; }
+    .card-price-sub.sav-yield { color: #059669; font-weight: 700; }
     .sav-bank-mini {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .sav-bank-mini.plus { color: #047857; }
 
-    .card-foot {
+    .action-col {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      margin-top: auto;
-      padding-top: 3px;
+      gap: 7px;
+      flex-shrink: 0;
     }
     .mini-score {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .compare-toggle {
       border: 1px solid var(--primary-border);
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
     }
     .compare-toggle.selected {
       background: var(--primary);
@@ -672,10 +763,38 @@
       color: #fff;
     }
 
+    /* Compact 2-Column Grid Overrides */
+    .card-grid.mode-grid .card {
+      padding: 11px 11px 10px;
+      gap: 5px;
+    }
+    .card-grid.mode-grid .card-summary { display: none; }
+    .card-grid.mode-grid .card-name {
+      font-size: 13px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 35px;
+    }
+    .card-grid.mode-grid .card-bottom {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .card-grid.mode-grid .action-col {
+      justify-content: space-between;
+      width: 100%;
+    }
+    .card-grid.mode-grid .card-price-main { font-size: 15.5px; }
+    .card-grid.mode-grid .compare-toggle { padding: 4px 8px; font-size: 11.2px; }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 38px 16px;
+      padding: 42px 18px;
       background: #fff;
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
@@ -683,35 +802,43 @@
       font-weight: 600;
     }
 
-    /* ==================== Fixed Compare Bar ==================== */
+    /* ==================== Fixed Compare Bar (Never Peeks When Empty!) ==================== */
     .compare-bar {
       position: fixed;
       left: 50%;
-      bottom: calc(10px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(150%);
-      width: min(920px, calc(100% - 16px));
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(200%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      width: min(920px, calc(100% - 20px));
       background: #0f172a;
       color: #fff;
-      border-radius: 13px;
-      padding: 9px 11px;
+      border-radius: 14px;
+      padding: 10px 12px;
       box-shadow: var(--shadow-lg);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       z-index: 50;
-      transition: transform 0.2s ease;
+      transition: transform 0.22s ease, opacity 0.2s ease, visibility 0.2s ease;
     }
-    .compare-bar.show { transform: translateX(-50%) translateY(0); }
+    .compare-bar.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
     .compare-slots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex: 1; min-width: 0; }
     .slot-chip {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 7px;
-      padding: 3px 7px;
-      font-size: 11px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       max-width: 145px;
     }
     .slot-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -722,7 +849,7 @@
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(2px);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -732,7 +859,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: #fff;
-      border-radius: 15px;
+      border-radius: 16px;
       width: 100%;
       max-width: 700px;
       max-height: 92vh;
@@ -743,29 +870,28 @@
     }
     .modal.wide { max-width: 980px; }
     .modal-header {
-      padding: 11px 14px;
+      padding: 12px 15px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .modal-title { margin: 0; font-size: 14.5px; font-weight: 800; }
+    .modal-title { margin: 0; font-size: 15px; font-weight: 800; word-break: keep-all; }
     .modal-close {
       border: none;
       background: var(--surface-soft);
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       font-size: 15px;
       cursor: pointer;
       color: var(--text-sub);
       flex-shrink: 0;
     }
-    .modal-body { padding: 12px 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-body { padding: 13px 15px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .modal-footer {
-      padding: 10px 14px;
+      padding: 10px 15px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -775,24 +901,24 @@
       background: #f8fafc;
     }
 
-    .spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 10px 0; }
-    .spec-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; }
-    .spec-label { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
-    .spec-val { font-size: 13px; font-weight: 800; color: var(--text); margin-top: 2px; }
-    .detail-list { margin: 5px 0 10px; padding-left: 17px; color: var(--text-sub); font-size: 12.5px; }
-    .detail-list li { margin-bottom: 3px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+    .spec-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .spec-label { font-size: 10.8px; color: var(--text-muted); font-weight: 600; }
+    .spec-val { font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .detail-list { margin: 5px 0 10px; padding-left: 17px; color: var(--text-sub); font-size: 12.8px; }
+    .detail-list li { margin-bottom: 4px; }
 
     .unique-box {
       background: #f0fdf4;
       border: 1px solid #86efac;
-      border-radius: 9px;
-      padding: 8px 10px;
+      border-radius: 10px;
+      padding: 9px 11px;
       margin: 8px 0 10px;
-      font-size: 12px;
+      font-size: 12.2px;
       color: #14532d;
     }
     .unique-box ul { margin: 4px 0 0; padding-left: 16px; }
-    .unique-box li { margin-bottom: 2px; font-weight: 700; }
+    .unique-box li { margin-bottom: 3px; font-weight: 700; }
 
     .mini-matrix {
       width: 100%;
@@ -816,9 +942,9 @@
     .bestfor-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 12px;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.2px;
       color: #92400e;
       margin-bottom: 10px;
     }
@@ -830,14 +956,14 @@
       justify-content: space-between;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
-    .weight-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .weight-bar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .weight-pill {
       border: 1px solid var(--border-strong);
       background: #fff;
       color: var(--text-sub);
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
@@ -860,7 +986,7 @@
       color: var(--text-sub);
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 7px;
+      padding: 4px 8px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -871,7 +997,7 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
     }
     .cmp-table {
       width: 100%;
@@ -896,26 +1022,13 @@
     .cmp-table tr:last-child td, .cmp-table tr:last-child th { border-bottom: none; }
     .cmp-table thead th { background: #f8fafc; font-weight: 800; }
     .cmp-table thead th.winner-col { background: #eff6ff; }
-    .cmp-row-label {
-      width: 74px;
-      background: #f8fafc;
-      font-weight: 800;
-      color: var(--text-sub);
-      font-size: 11px;
-    }
+    .cmp-row-label { width: 76px; background: #f8fafc; font-weight: 800; color: var(--text-sub); font-size: 11px; }
     .cmp-table-wrap.zoom-125 .cmp-row-label { width: 92px; font-size: 12px; }
     .cmp-table-wrap.zoom-150 .cmp-row-label { width: 108px; font-size: 13px; }
 
     .score-top-row td, .score-top-row th { background: #f8fbff; border-bottom: 2px solid #93c5fd !important; }
     .score-top-row td.winner-cell { background: #eff6ff; }
-    .score-cell-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
+    .score-cell-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; margin-bottom: 4px; }
     .score-num { font-size: 18px; font-weight: 900; color: var(--primary); line-height: 1.1; }
     .score-num.first { color: #1d4ed8; }
     .rank-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #e2e8f0; color: #334155; white-space: nowrap; }
@@ -926,24 +1039,9 @@
     .score-bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
     .score-bar-fill.first { background: linear-gradient(90deg, #2563eb, #10b981); }
 
-    .score-reason-box {
-      font-size: 11px;
-      line-height: 1.35;
-      font-weight: 700;
-      padding: 5px 6px;
-      border-radius: 6px;
-      margin-bottom: 4px;
-    }
-    .score-reason-box.win {
-      background: #dbeafe;
-      color: #1e3a8a;
-      border: 1px solid #93c5fd;
-    }
-    .score-reason-box.sub {
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #e2e8f0;
-    }
+    .score-reason-box { font-size: 11px; line-height: 1.35; font-weight: 700; padding: 5px 6px; border-radius: 6px; margin-bottom: 4px; }
+    .score-reason-box.win { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+    .score-reason-box.sub { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
     .score-breakdown { font-size: 10px; color: var(--text-muted); font-weight: 600; }
 
     .pros-list, .cons-list { margin: 0; padding-left: 13px; }
@@ -953,115 +1051,134 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .form-field { display: flex; flex-direction: column; gap: 3px; }
     .form-field.full { grid-column: 1 / -1; }
-    .form-field label { font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
-    .form-field input, .form-field select { border: 1px solid var(--border-strong); border-radius: 8px; padding: 7px 9px; font-size: 13px; }
+    .form-field label { font-size: 11.8px; font-weight: 700; color: var(--text-sub); }
+    .form-field input, .form-field select { border: 1px solid var(--border-strong); border-radius: 9px; padding: 8px 10px; font-size: 13.5px; }
 
-    /* ==================== Mobile Optimization ==================== */
+    /* ==================== Mobile Optimization (iPhone / Smartphone) ==================== */
     @media (max-width: 760px) {
-      .topbar-inner { padding: 6px 8px; gap: 6px; }
-      .brand-logo { width: 35px; height: 35px; border-radius: 10px; }
-      .sort-tab { font-size: 11.2px; padding: 5px 8px; }
-      .icon-btn { height: 30px; padding: 0 7px; font-size: 11.5px; }
-      .container { padding: 7px 8px calc(92px + env(safe-area-inset-bottom)); }
-      .cat-pill { font-size: 10.6px; padding: 5px 1px; letter-spacing: -0.45px; }
-      .card-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px;
+      .topbar-inner { padding: 8px 12px; }
+      .brand-logo { width: 32px; height: 32px; }
+      .brand-title { font-size: 15px; }
+      .icon-btn { height: 31px; padding: 0 9px; font-size: 12px; }
+      .container { padding: 9px 11px calc(104px + env(safe-area-inset-bottom)); }
+      .control-card { padding: 10px; gap: 9px; }
+      .cat-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
       }
-      .card { padding: 9px 8px 8px; gap: 4px; }
-      .badge-ins { max-width: 72px; font-size: 10px; padding: 1px 5px; }
-      .card-name { font-size: 12px; min-height: 31px; }
-      .card-price-main { font-size: 14.5px; }
-      .card-price-sub { font-size: 10.5px; }
-      .compare-toggle { font-size: 10.5px; padding: 3px 6px; }
+      .cat-pill {
+        height: 32px;
+        font-size: 11.6px;
+        letter-spacing: -0.4px;
+      }
+      .card-grid.mode-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .card-grid.mode-grid .card { padding: 10px 9px 9px; }
+      .card-grid.mode-grid .badge-ins { max-width: 82px; overflow: hidden; text-overflow: ellipsis; font-size: 10.2px; padding: 2px 6px; }
+      .card-grid.mode-grid .badge-cat { display: none; }
+      .card-grid.mode-grid .badge-hl { font-size: 9.8px; padding: 2px 5px; }
+      .card-grid.mode-grid .card-name { font-size: 12.4px; min-height: 33px; }
+      .card-grid.mode-grid .card-price-main { font-size: 14.8px; }
       .spec-grid { grid-template-columns: repeat(2, 1fr); }
       .form-grid { grid-template-columns: 1fr; }
-      .modal { max-height: 94vh; border-radius: 13px; }
-      .modal-body { padding: 10px 9px; }
+      .modal { max-height: 94vh; border-radius: 14px; }
+      .modal-body { padding: 11px 10px; }
       .cmp-table-wrap.zoom-100 .cmp-table { font-size: 10.5px; }
       .cmp-table-wrap.zoom-100 .cmp-row-label { width: 52px; font-size: 10px; padding: 6px 4px; }
       .cmp-table-wrap.zoom-100 .cmp-table th,
       .cmp-table-wrap.zoom-100 .cmp-table td { padding: 6px 5px; }
       .cmp-table-wrap.zoom-100 .score-num { font-size: 15px; }
       .cmp-table-wrap.zoom-100 .score-reason-box { font-size: 10px; padding: 4px 5px; }
-      .compare-bar { padding: 8px 10px; }
     }
-    @media (max-width: 370px) {
-      .cat-pill { font-size: 9.8px; letter-spacing: -0.6px; }
+    @media (max-width: 360px) {
+      .cat-pill { font-size: 10.6px; }
+      .brand-count-pill { display: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky Topbar -->
+  <!-- Clean 1-Line Brand Header (Zero Clipping!) -->
   <header class="topbar">
     <div class="topbar-inner">
-      <button class="brand-icon-btn" id="brandHome" title="처음으로">
-        <img src="./assets/logo.png" alt="홈" class="brand-logo" />
+      <button class="brand-btn" id="brandHome" title="처음으로">
+        <img src="./assets/logo.png" alt="로고" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">내 맞춤 보험 찾기</span>
+          <span class="brand-count-pill" id="headerTotalPill">280개</span>
+        </div>
       </button>
 
-      <div class="sort-tabs" id="sortTabs" role="tablist" aria-label="정렬">
-        <button class="sort-tab pop active" data-sort="popDesc">🔥 많이 가입한 순</button>
-        <button class="sort-tab" data-sort="recommendDesc">⭐ 추천순</button>
-        <button class="sort-tab" data-sort="priceAsc">💰 낮은 가격순</button>
-        <button class="sort-tab" data-sort="scoreDesc">🛡️ 보장 점수순</button>
-        <button class="sort-tab" data-sort="refundDesc">📈 수익·환급순</button>
-      </div>
-
-      <div class="top-mini-actions">
+      <div class="top-actions">
         <button class="icon-btn" id="btnFavFilter" title="즐겨찾기">☆ <span id="favCount">0</span></button>
-        <button class="icon-btn" id="btnOpenAdd" title="내 견적 추가">+ 견적</button>
+        <button class="icon-btn add-btn" id="btnOpenAdd" title="내 견적 추가">+ 견적</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Search + Compact 2-Row 가나다 Category Tabs -->
-    <section class="search-cat-box">
+    <!-- Search + Uniform 5x3 Category Grid -->
+    <section class="control-card">
       <div class="search-wrap">
         <span class="search-icon">🔍</span>
         <input
           type="text"
           id="searchInput"
           class="search-input"
-          placeholder="보험 검색 (예: 치매 100세, 동양, 흥국, AIA, 신협, ㅈㄷㅊ)"
+          placeholder="보험 검색 (예: 치매 100세, 유병자 실손, 태아, ㅈㄷㅊ)"
           autocomplete="off"
         />
         <button class="search-clear" id="searchClear" title="지우기">✕</button>
         <div class="autocomplete-box" id="autocompleteBox"></div>
       </div>
 
-      <!-- Guaranteed 2-Row 가나다순 Category Tabs -->
-      <div class="cat-2row-wrap" id="categoryPills"></div>
+      <div class="cat-grid" id="categoryPills"></div>
     </section>
 
-    <!-- Collapsible Smart Filter & Real-Time Condition Panel (Closed by Default!) -->
+    <!-- Collapsible Smart Filter Drawer (Closed by Default) -->
     <section class="filter-accordion" id="filterAccordion">
       <button type="button" class="filter-acc-header" id="filterAccHeader">
         <div class="filter-acc-left">
-          <span class="filter-acc-summary" id="filterAccSummary">🎛️ 맞춤 필터 · 나이·만기·조건별 실시간 가격 계산</span>
+          <span class="filter-acc-summary" id="filterAccSummary">🎛️ 맞춤 필터 · 나이·만기·조건 설정</span>
           <span class="filter-active-dot" id="filterActiveDot" style="display:none;">적용중</span>
         </div>
-        <span class="filter-acc-toggle" id="filterAccToggle">필터 열기 ▾</span>
+        <span class="filter-acc-toggle" id="filterAccToggle">열기 ▾</span>
       </button>
       <div class="filter-acc-body" id="filterAccBody"></div>
     </section>
 
-    <!-- Minimal Result Count -->
-    <div class="result-bar">
-      <div id="resultCount">불러오는 중...</div>
-      <div class="age-filtered-note" id="ageFilteredNote"></div>
+    <!-- Dedicated Full-Width Sort Pills -->
+    <div class="sort-strip" id="sortTabs" role="tablist" aria-label="정렬">
+      <button class="sort-tab pop active" data-sort="popDesc">🔥 인기순</button>
+      <button class="sort-tab" data-sort="recommendDesc">⭐ 추천순</button>
+      <button class="sort-tab" data-sort="priceAsc">💰 낮은가격</button>
+      <button class="sort-tab" data-sort="scoreDesc">🛡️ 보장점수</button>
+      <button class="sort-tab" data-sort="refundDesc">📈 수익·환급</button>
     </div>
 
-    <!-- 2-Column Product Cards -->
+    <!-- Result Count + 1-Tap Layout Toggle (1열 리스트 / 2열 카드) -->
+    <div class="result-bar">
+      <div class="result-left">
+        <div class="result-count" id="resultCount">불러오는 중...</div>
+        <div class="age-filtered-note" id="ageFilteredNote"></div>
+      </div>
+      <div class="view-toggle" id="viewToggle" role="group" aria-label="보기 방식">
+        <button type="button" class="view-btn" data-view="list">☰ 1열</button>
+        <button type="button" class="view-btn" data-view="grid">⊞ 2열</button>
+      </div>
+    </div>
+
+    <!-- Product Cards -->
     <section class="card-grid" id="cardGrid"></section>
   </main>
 
-  <!-- Fixed Bottom Compare Bar -->
+  <!-- Fixed Bottom Compare Bar (Hidden Completely When Empty) -->
   <div class="compare-bar" id="compareBar">
     <div class="compare-slots" id="compareSlots"></div>
-    <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
-      <button class="btn" id="btnClearCompare" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2); padding:5px 8px; font-size:11.5px;">비우기</button>
-      <button class="btn btn-primary" id="btnOpenCompare" style="padding:5px 10px; font-size:12px;">비교 분석</button>
+    <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+      <button class="btn" id="btnClearCompare" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.22); padding:6px 9px; font-size:12px;">비우기</button>
+      <button class="btn btn-primary" id="btnOpenCompare" style="padding:6px 12px; font-size:12.5px;">비교 분석</button>
     </div>
   </div>
 
@@ -1157,8 +1274,8 @@
     const NON_AGE_CATEGORIES = new Set(["자동차보험", "화재/주택보험", "여행자보험", "펫보험", "저축성/연금보험"]);
     const MATURITY_CATEGORIES = new Set(["치매/간병보험", "암보험", "건강/종합보험"]);
 
-    // Strict 가나다순 2-Row Layout
-    const CAT_ROW_1 = [
+    // 15 Categories in strict 가나다순 (5x3 even grid on mobile!)
+    const CATEGORIES = [
       { key: "전체", label: "전체" },
       { key: "건강/종합보험", label: "건강·종합" },
       { key: "실손보험", label: "실손" },
@@ -1166,9 +1283,7 @@
       { key: "어린이/태아보험", label: "어린이" },
       { key: "여행자보험", label: "여행" },
       { key: "운전자보험", label: "운전자" },
-      { key: "자동차보험", label: "자동차" }
-    ];
-    const CAT_ROW_2 = [
+      { key: "자동차보험", label: "자동차" },
       { key: "저축성/연금보험", label: "저축·연금" },
       { key: "정기보험", label: "정기" },
       { key: "종신보험", label: "종신" },
@@ -1177,7 +1292,7 @@
       { key: "펫보험", label: "펫" },
       { key: "화재/주택보험", label: "화재·주택" }
     ];
-    const SHORT_CAT_LABELS = Object.fromEntries([...CAT_ROW_1, ...CAT_ROW_2].map(x => [x.key, x.label]));
+    const SHORT_CAT_LABELS = Object.fromEntries(CATEGORIES.map(x => [x.key, x.label]));
 
     const WEIGHT_PRESETS = {
       balanced: { label: "균형 추천", price: 0.36, coverage: 0.36, pop: 0.28 },
@@ -1230,7 +1345,6 @@
       return toChoseong(tNoSpace).includes(toChoseong(q));
     }
 
-    // Multi-word AND search: "치매 100세" / "동양 치아" / "100세 만기" all match accurately!
     function matchesKoreanQuery(target, query) {
       if (!query) return true;
       const tokens = query.trim().split(/\s+/).filter(Boolean);
@@ -1240,54 +1354,50 @@
 
     function defaultConditions() {
       return {
-        // 인보험 공통
-        age: null,           // null = 기본, 숫자(예: 65, 75) = 실시간 재계산 + 가입가능 필터
-        gender: "기본",       // 기본 | 남성 | 여성
-        plan: "표준",         // 실속 | 표준 | 강화
-        maturity: "전체",     // 전체 | 80세 만기 | 90세 만기 | 100세 만기 | 종신 | 10년 갱신
-        renewal: "전체",      // 전체 | 비갱신
+        age: null,
+        gender: "기본",
+        plan: "표준",
+        maturity: "전체",
+        renewal: "전체",
         simpleOnly: false,
         directOnly: false,
-        // 실손 전용
-        silsonType: "전체",   // 전체 | 표준 | 유병자
-        // 종신 전용
-        wholePayTerm: "전체", // 전체 | 10년납 | 20년납
-        // 정기 전용
-        termMaturity: "전체", // 전체 | 10년 | 20년 | 60~70세
-        termSmoker: "비흡연", // 비흡연 | 흡연
-        // 운전자 전용 (대물·자차·km가 아닌 실제 운전자보험 조건!)
-        driverUse: "자가용",   // 자가용 | 영업용
-        driverTier: "표준",   // 핵심3대 | 표준 | 자부상강화
+        silsonType: "전체",
+        wholePayTerm: "전체",
+        termMaturity: "전체",
+        termSmoker: "비흡연",
+        driverUse: "자가용",
+        driverTier: "표준",
         driverUnder10k: false,
         driverCarLink: false,
         driverAge80: false,
-        // 자동차보험 전용 (대물·자차·운전자·연령·주행거리 km)
         carProperty: "5억",
         carOwnCar: "include",
         carDriver: "1인",
         carAge: "30~40대",
         carMileage: "1만km",
         carBig4Only: false,
-        // 저축성/연금보험
         savMonthly: null,
         savSubType: "전체",
         savPayTerm: "전체",
-        // 어린이/태아
         childAge: "기본",
-        childMaturity: "전체", // 전체 | 30세 만기 | 90세 만기 | 100세 만기
-        // 화재/주택
+        childMaturity: "전체",
         homeSize: "30평대",
         homeNeedWater: false,
         homeNeedAppliance: false,
-        // 여행자
         travelType: "전체",
         travelDays: "3박4일",
-        // 펫
         petSpecies: "전체",
         petAge: "1~3세",
         petRatio: "기본"
       };
     }
+
+    const LS_VIEW_KEY = "my_insurance_view_v8";
+    const defaultViewMode = () => {
+      const saved = localStorage.getItem(LS_VIEW_KEY);
+      if (saved === "list" || saved === "grid") return saved;
+      return window.innerWidth <= 760 ? "list" : "grid";
+    };
 
     const state = {
       isLocalApi: false,
@@ -1300,12 +1410,14 @@
       onlyFavorites: false,
       weightMode: "balanced",
       compareZoom: "100",
+      viewMode: defaultViewMode(),
       acIndex: -1,
       filterOpen: false,
       cond: defaultConditions()
     };
 
     const el = {
+      headerTotalPill: document.getElementById("headerTotalPill"),
       btnFavFilter: document.getElementById("btnFavFilter"),
       searchInput: document.getElementById("searchInput"),
       searchClear: document.getElementById("searchClear"),
@@ -1320,6 +1432,7 @@
       filterAccBody: document.getElementById("filterAccBody"),
       resultCount: document.getElementById("resultCount"),
       ageFilteredNote: document.getElementById("ageFilteredNote"),
+      viewToggle: document.getElementById("viewToggle"),
       cardGrid: document.getElementById("cardGrid"),
       compareBar: document.getElementById("compareBar"),
       compareSlots: document.getElementById("compareSlots"),
@@ -1345,6 +1458,9 @@
     function escapeHtml(str) {
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
+    function isOneTimeProduct(p) {
+      return p.category === "여행자보험" || (p.payTerm || "").includes("일시납");
+    }
 
     function setSortMode(mode) {
       state.sort = mode;
@@ -1353,7 +1469,15 @@
       });
     }
 
-    /* ==================== Accurate Actuarial Price Scaling Engine (65세 / 75세 / 100세 만기 지원) ==================== */
+    function syncViewToggleUI() {
+      el.cardGrid.classList.toggle("mode-list", state.viewMode === "list");
+      el.cardGrid.classList.toggle("mode-grid", state.viewMode === "grid");
+      el.viewToggle.querySelectorAll(".view-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === state.viewMode);
+      });
+    }
+
+    /* ==================== Actuarial Price Scaling Engine ==================== */
     function interpolateCurve(age, points) {
       if (age <= points[0][0]) return points[0][1];
       for (let i = 0; i < points.length - 1; i++) {
@@ -1383,9 +1507,7 @@
       const toRank = toMat.includes("80세") ? 80 : (toMat.includes("90세") ? 90 : (toMat.includes("100세") ? 100 : (toMat.includes("종신") ? 105 : 0)));
       const fromRank = fromMat.includes("80세") ? 80 : (fromMat.includes("90세") ? 90 : (fromMat.includes("100세") ? 100 : (fromMat.includes("종신") ? 105 : 0)));
       if (!toRank || !fromRank || toRank === fromRank) return 1.0;
-
       if (cat === "치매/간병보험") {
-        // 치매는 90~100세 발병률이 급증해 100세 만기가 90세 대비 약 +15%, 종신이 +24%
         const table = { 90: 1.00, 100: 1.15, 105: 1.24 };
         return (table[toRank] || 1.0) / (table[fromRank] || 1.0);
       }
@@ -1405,9 +1527,7 @@
       const totalMonths = holdYears * 12;
       const payMonths = payYears * 12;
       let fv = 0;
-      for (let m = 0; m < payMonths; m++) {
-        fv += monthly * Math.pow(1 + rM, totalMonths - m);
-      }
+      for (let m = 0; m < payMonths; m++) fv += monthly * Math.pow(1 + rM, totalMonths - m);
       return Math.round(fv / 10000) * 10000;
     }
 
@@ -1431,38 +1551,23 @@
       const c = state.cond;
       const cat = p.category;
 
-      // 1) 자동차보험
       if (cat === "자동차보험" && p.carPricing) {
         const annual = calcCarAnnual(p, c);
         const monthly = calcCarMonthlyFromAnnual(annual);
         const ownLabel = c.carOwnCar === "include" ? "자차 포함" : "자차 제외";
         const condTxt = `대물 ${c.carProperty} · ${ownLabel} · ${c.carDriver} · ${c.carAge} · 연 ${c.carMileage}`;
-        return {
-          ...p,
-          monthlyPrice: monthly,
-          annualPrice: annual,
-          activeCondText: condTxt,
-          priceNote: `선택 기준: ${condTxt} (준중형 2,000만 · 3년 무사고 14Z)`
-        };
+        return { ...p, monthlyPrice: monthly, annualPrice: annual, activeCondText: condTxt, priceNote: `선택 기준: ${condTxt} (준중형 2,000만 · 3년 무사고 14Z)` };
       }
 
-      // 2) 운전자보험 (자가용/영업용 · 담보구성 · 가입나이)
       if (cat === "운전자보험") {
         let mul = 1.0;
         const tags = [];
-        if (c.driverUse === "영업용") {
-          mul *= 1.46;
-          tags.push("영업용");
-        }
+        const isBaseCommercial = p.name.includes("영업용");
+        if (c.driverUse === "영업용" && !isBaseCommercial) { mul *= 1.46; tags.push("영업용"); }
         if (c.driverTier !== "표준") {
-          const isBaseHigh = p.monthlyPrice >= 15000;
-          if (c.driverTier === "핵심3대") {
-            mul *= isBaseHigh ? 0.64 : 0.85;
-            tags.push("핵심 3대");
-          } else if (c.driverTier === "자부상강화") {
-            mul *= isBaseHigh ? 1.0 : 1.42;
-            tags.push("자부상·상해 강화");
-          }
+          const isBaseHigh = p.monthlyPrice >= 15000 && !isBaseCommercial;
+          if (c.driverTier === "핵심3대") { mul *= isBaseHigh ? 0.64 : 0.85; tags.push("핵심 3대"); }
+          else if (c.driverTier === "자부상강화") { mul *= isBaseHigh ? 1.0 : 1.42; tags.push("자부상·상해 강화"); }
         }
         if (c.age !== null && !isNaN(c.age)) {
           mul *= interpolateCurve(c.age, AGE_CURVES["운전자보험"]) / interpolateCurve(p.baseAge || 35, AGE_CURVES["운전자보험"]);
@@ -1473,7 +1578,6 @@
         return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${tags.join(" · ")} (${p.payTerm} / ${p.maturity})` };
       }
 
-      // 3) 저축성/연금보험
       if (cat === "저축성/연금보험" && p.savingsInfo) {
         const targetMonthly = c.savMonthly || p.monthlyPrice;
         if (targetMonthly === p.monthlyPrice) return p;
@@ -1486,22 +1590,12 @@
         const totalWithCredit = payout + taxCredit;
         const vsBank = totalWithCredit - bankPayout;
         return {
-          ...p,
-          monthlyPrice: targetMonthly,
+          ...p, monthlyPrice: targetMonthly,
           priceNote: `선택 기준: 월 ${targetMonthly / 10000}만 원 · ${si.payYears}년납 10년 유지 (총 원금 ${princ / 10000}만 원)`,
-          savingsInfo: {
-            ...si,
-            principalTotal: princ,
-            expectedPayout10y: payout,
-            taxCreditTotal: taxCredit,
-            totalWithCredit,
-            bankBenchmarkPayout: bankPayout,
-            vsBankDiff: vsBank
-          }
+          savingsInfo: { ...si, principalTotal: princ, expectedPayout10y: payout, taxCreditTotal: taxCredit, totalWithCredit, bankBenchmarkPayout: bankPayout, vsBankDiff: vsBank }
         };
       }
 
-      // 4) 어린이/태아보험
       if (cat === "어린이/태아보험") {
         let mul = 1.0;
         const tags = [];
@@ -1522,7 +1616,6 @@
         return { ...p, monthlyPrice: mon, maturity: effMat, priceNote: `선택 기준: ${tags.join(" · ")} (${p.payTerm})` };
       }
 
-      // 5) 화재/주택보험
       if (cat === "화재/주택보험") {
         const sizeMul = c.homeSize === "20평대" ? 0.82 : (c.homeSize === "40평대+" ? 1.32 : 1.0);
         if (sizeMul === 1.0) return p;
@@ -1530,7 +1623,6 @@
         return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${c.homeSize} 아파트 · ${p.maturity}` };
       }
 
-      // 6) 여행자보험
       if (cat === "여행자보험") {
         if (c.travelDays === "3박4일" || p.name.includes("장기")) return p;
         const dayMul = { "2박3일": 0.78, "3박4일": 1.0, "7박8일": 1.68, "14일": 2.45 }[c.travelDays] || 1.0;
@@ -1538,7 +1630,6 @@
         return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${c.travelDays} 일정 (1회 일시납)` };
       }
 
-      // 7) 펫보험
       if (cat === "펫보험") {
         const ageMul = { "1~3세": 1.0, "4~6세": 1.34, "7~10세": 1.88 }[c.petAge] || 1.0;
         const ratioMul = { "기본": 1.0, "70%": 0.96, "80%": 1.12, "90%": 1.32 }[c.petRatio] || 1.0;
@@ -1547,7 +1638,6 @@
         return { ...p, monthlyPrice: mon, priceNote: `선택 기준: ${c.petAge} · 보장비율 ${c.petRatio === "기본" ? "표준" : c.petRatio}` };
       }
 
-      // 8) 인보험 (치아, 암, 실손, 건강/종합, 종신, 정기, 치매/간병)
       const curve = AGE_CURVES[cat];
       if (!curve) return p;
 
@@ -1582,7 +1672,6 @@
         tagsApplied.push(cat === "치아보험" && c.plan === "강화" ? "임플란트·보철 강화" : `${c.plan}형`);
       }
 
-      // 만기 선택 적용 (치매/간병, 암, 건강/종합)
       const wantMat = c.maturity;
       if (wantMat !== "전체" && wantMat !== "10년 갱신" && (p.supportedMaturities || []).includes(wantMat) && p.maturity !== wantMat) {
         mul *= getMaturityMultiplier(cat, p.maturity, wantMat);
@@ -1592,17 +1681,12 @@
 
       if (tagsApplied.length === 0) return p;
       const mon = Math.max(5000, Math.round((p.monthlyPrice * mul) / 100) * 100);
-      return {
-        ...p,
-        monthlyPrice: mon,
-        maturity: effMat,
-        priceNote: `선택 기준: ${tagsApplied.join(" · ")} (${p.payTerm} / ${effMat})`
-      };
+      return { ...p, monthlyPrice: mon, maturity: effMat, priceNote: `선택 기준: ${tagsApplied.join(" · ")} (${p.payTerm} / ${effMat})` };
     }
 
     /* ==================== Dual-Mode Data Loader ==================== */
-    const LS_FAV_KEY = "my_insurance_favs_v7";
-    const LS_CUSTOM_KEY = "my_insurance_custom_v7";
+    const LS_FAV_KEY = "my_insurance_favs_v8";
+    const LS_CUSTOM_KEY = "my_insurance_custom_v8";
 
     async function loadInitialData() {
       const isLocalHost = location.hostname === "127.0.0.1" || location.hostname === "localhost";
@@ -1618,6 +1702,7 @@
             state.favorites = new Set(fJson.favorites || []);
             startHeartbeat();
             renderCategories();
+            syncViewToggleUI();
             renderAll();
             return;
           }
@@ -1637,6 +1722,7 @@
       state.products = [...custom, ...builtin];
       state.favorites = new Set(favs);
       renderCategories();
+      syncViewToggleUI();
       renderAll();
     }
 
@@ -1660,7 +1746,7 @@
       setInterval(ping, 3000);
     }
 
-    /* ==================== Categories (2 Rows, 가나다순) & Autocomplete ==================== */
+    /* ==================== Categories & Autocomplete ==================== */
     function getMatchedCategoriesBySynonym(query) {
       const tokens = (query || "").trim().split(/\s+/).filter(Boolean);
       const out = [];
@@ -1695,12 +1781,10 @@
     }
 
     function renderCategories() {
-      const makeLine = (arr) => `<div class="cat-line">${arr.map(item => {
+      el.categoryPills.innerHTML = CATEGORIES.map(item => {
         const active = state.category === item.key ? "active" : "";
         return `<button class="cat-pill ${active}" data-cat="${escapeHtml(item.key)}">${escapeHtml(item.label)}</button>`;
-      }).join("")}</div>`;
-
-      el.categoryPills.innerHTML = makeLine(CAT_ROW_1) + makeLine(CAT_ROW_2);
+      }).join("");
       el.categoryPills.querySelectorAll(".cat-pill").forEach(btn => {
         btn.addEventListener("click", () => selectCategory(btn.dataset.cat, false));
       });
@@ -1810,7 +1894,7 @@
       });
     }
 
-    /* ==================== Unified Collapsible Filter Renderer (Category-Accurate!) ==================== */
+    /* ==================== Collapsible Filter Panel ==================== */
     function getActiveFilterSummary(activeCat) {
       const c = state.cond;
       const parts = [];
@@ -1829,20 +1913,14 @@
         if (c.driverUnder10k) parts.push("1만 원↓");
         if (c.driverCarLink) parts.push("자보 연계");
         if (c.driverAge80) parts.push("80세 가능");
-        return {
-          text: parts.length ? `🚘 ${parts.join(" · ")}` : "🎛️ 운전자 필터 · 용도·자부상·나이 (자보 대물·km 이동)",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `🚘 ${parts.join(" · ")}` : "🎛️ 운전자 조건 · 자가용/영업용 · 자부상 · 나이", isCustom: parts.length > 0 };
       }
 
       if (activeCat === "저축성/연금보험") {
         if (c.savMonthly) parts.push(`월 ${c.savMonthly / 10000}만 원`);
         if (c.savSubType !== "전체") parts.push(c.savSubType.split(" ")[0]);
         if (c.savPayTerm !== "전체") parts.push(c.savPayTerm);
-        return {
-          text: parts.length ? `💰 ${parts.join(" · ")}` : "🎛️ 맞춤 필터 · 월 적립액 · 5년/10년납 · 유형",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `💰 ${parts.join(" · ")}` : "🎛️ 저축·연금 조건 · 월 적립액 · 납입기간 · 유형", isCustom: parts.length > 0 };
       }
 
       if (activeCat === "실손보험") {
@@ -1850,10 +1928,7 @@
         if (c.gender !== "기본") parts.push(c.gender);
         if (c.silsonType !== "전체") parts.push(c.silsonType === "표준" ? "4세대 표준" : "유병자 간편");
         if (c.directOnly) parts.push("다이렉트");
-        return {
-          text: parts.length ? `🏥 ${parts.join(" · ")}` : "🎛️ 실손 필터 · 나이(65·75세)·성별·유병자 간편",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `🏥 ${parts.join(" · ")}` : "🎛️ 실손 조건 · 나이(65·75세) · 성별 · 유병자", isCustom: parts.length > 0 };
       }
 
       if (activeCat === "종신보험") {
@@ -1861,10 +1936,7 @@
         if (c.gender !== "기본") parts.push(c.gender);
         if (c.wholePayTerm !== "전체") parts.push(c.wholePayTerm);
         if (c.simpleOnly) parts.push("유병자 간편");
-        return {
-          text: parts.length ? `🛡️ ${parts.join(" · ")}` : "🎛️ 종신 필터 · 나이(65·75세)·납입기간(10년/20년)·간편",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `🛡️ ${parts.join(" · ")}` : "🎛️ 종신 조건 · 나이 · 납입기간(10/20년) · 간편", isCustom: parts.length > 0 };
       }
 
       if (activeCat === "정기보험") {
@@ -1872,51 +1944,35 @@
         if (c.gender !== "기본") parts.push(c.gender);
         if (c.termSmoker === "흡연") parts.push("흡연자");
         if (c.termMaturity !== "전체") parts.push(`${c.termMaturity} 만기`);
-        return {
-          text: parts.length ? `🛡️ ${parts.join(" · ")}` : "🎛️ 정기 필터 · 나이·흡연 여부·만기(10년/20년/60~70세)",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `🛡️ ${parts.join(" · ")}` : "🎛️ 정기 조건 · 나이 · 흡연 여부 · 만기", isCustom: parts.length > 0 };
       }
 
       if (activeCat === "어린이/태아보험") {
         if (c.childAge !== "기본") parts.push(c.childAge);
         if (c.childMaturity !== "전체") parts.push(c.childMaturity);
-        return {
-          text: parts.length ? `👶 ${parts.join(" · ")}` : "🎛️ 맞춤 필터 · 자녀 나이 · 30세/90세/100세 만기",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `👶 ${parts.join(" · ")}` : "🎛️ 어린이·태아 조건 · 자녀 나이 · 만기 선택", isCustom: parts.length > 0 };
       }
 
       if (activeCat === "화재/주택보험") {
         if (c.homeSize !== "30평대") parts.push(c.homeSize);
         if (c.homeNeedWater) parts.push("누수보장");
         if (c.homeNeedAppliance) parts.push("가전수리");
-        return {
-          text: parts.length ? `🏠 ${parts.join(" · ")}` : "🎛️ 맞춤 필터 · 평수 · 누수 · 가전수리",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `🏠 ${parts.join(" · ")}` : "🎛️ 화재·주택 조건 · 평수 · 누수 · 가전수리", isCustom: parts.length > 0 };
       }
 
       if (activeCat === "여행자보험") {
         if (c.travelType !== "전체") parts.push(c.travelType);
         if (c.travelDays !== "3박4일") parts.push(c.travelDays);
-        return {
-          text: parts.length ? `✈️ ${parts.join(" · ")}` : "🎛️ 맞춤 필터 · 여행지 · 일정 기간",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `✈️ ${parts.join(" · ")}` : "🎛️ 여행자 조건 · 여행지 · 일정 기간", isCustom: parts.length > 0 };
       }
 
       if (activeCat === "펫보험") {
         if (c.petSpecies !== "전체") parts.push(c.petSpecies);
         if (c.petAge !== "1~3세") parts.push(c.petAge);
         if (c.petRatio !== "기본") parts.push(`보장 ${c.petRatio}`);
-        return {
-          text: parts.length ? `🐾 ${parts.join(" · ")}` : "🎛️ 맞춤 필터 · 견/묘 · 펫 나이 · 보장비율",
-          isCustom: parts.length > 0
-        };
+        return { text: parts.length ? `🐾 ${parts.join(" · ")}` : "🎛️ 펫보험 조건 · 견/묘 · 나이 · 보장비율", isCustom: parts.length > 0 };
       }
 
-      // 치매/간병, 암, 건강/종합, 치아, 전체
       if (c.age !== null) parts.push(`만 ${c.age}세`);
       if (c.gender !== "기본") parts.push(c.gender);
       if (c.maturity !== "전체") parts.push(c.maturity);
@@ -1926,15 +1982,12 @@
       if (c.directOnly) parts.push("다이렉트");
 
       const defaultTitle = activeCat === "치매/간병보험"
-        ? "🎛️ 치매·간병 필터 · 만기(90세/100세)·나이(65·75세)·간편"
+        ? "🎛️ 치매·간병 필터 · 만기(90/100세) · 나이(65·75세)"
         : (activeCat === "치아보험"
-          ? "🎛️ 치아 필터 · 나이(65·75세)·보존/보철 강화·간편"
-          : "🎛️ 맞춤 필터 · 나이(65·75세)·만기(100세)·보장수준");
+          ? "🎛️ 치아 필터 · 나이(65·75세) · 보존/보철 강화"
+          : "🎛️ 맞춤 필터 · 나이 · 만기(100세) · 조건 설정");
 
-      return {
-        text: parts.length ? `🎛️ ${parts.join(" · ")}` : defaultTitle,
-        isCustom: parts.length > 0
-      };
+      return { text: parts.length ? `🎛️ ${parts.join(" · ")}` : defaultTitle, isCustom: parts.length > 0 };
     }
 
     function ageRowHtml(c, ages = [[null,"기본"],[30,"30세"],[45,"45세"],[55,"55세"],[65,"65세"],[70,"70세"],[75,"75세"]]) {
@@ -1954,7 +2007,7 @@
       el.filterActiveDot.style.display = summary.isCustom ? "inline-block" : "none";
       el.filterAccordion.classList.toggle("has-custom", summary.isCustom);
       el.filterAccordion.classList.toggle("open", state.filterOpen);
-      el.filterAccToggle.textContent = state.filterOpen ? "접기 ▴" : "필터 열기 ▾";
+      el.filterAccToggle.textContent = state.filterOpen ? "접기 ▴" : "열기 ▾";
 
       if (!state.filterOpen) return;
 
@@ -1965,7 +2018,6 @@
         const maxM = carList.length ? Math.max(...carList.map(x => x.monthlyPrice)) : 0;
         const minA = carList.length ? Math.min(...carList.map(x => x.annualPrice || x.monthlyPrice * 12)) : 0;
         const maxA = carList.length ? Math.max(...carList.map(x => x.annualPrice || x.monthlyPrice * 12)) : 0;
-
         inner = `
           <div class="flt-rows">
             <div class="flt-group"><span class="flt-label">대물 한도</span>
@@ -1994,15 +2046,15 @@
         inner = `
           <div class="flt-rows">
             <div class="flt-cross-tip">
-              <span>🚗 대물 한도 · 자차 포함/제외 · 주행거리(km) 조건은 자동차보험에서 설정합니다.</span>
-              <button type="button" class="flt-cross-btn" id="btnJumpCarFilter">자동차보험 조건 열기 →</button>
+              <span>🚗 대물 한도 · 자차 · 주행거리(km) 조건은 자동차보험에서 설정합니다.</span>
+              <button type="button" class="flt-cross-btn" id="btnJumpCarFilter">자동차보험 조건 →</button>
             </div>
             <div class="flt-group"><span class="flt-label">운전 용도</span>
               <button class="seg-btn ${c.driverUse==="자가용"?"active":""}" data-set="driverUse" data-val="자가용">자가용</button>
               <button class="seg-btn ${c.driverUse==="영업용"?"active":""}" data-set="driverUse" data-val="영업용">영업용(택시·화물)</button>
             </div>
             <div class="flt-group"><span class="flt-label">담보 구성</span>
-              <button class="seg-btn ${c.driverTier==="핵심3대"?"active":""}" data-set="driverTier" data-val="핵심3대">핵심 3대(형사·변호사·벌금)</button>
+              <button class="seg-btn ${c.driverTier==="핵심3대"?"active":""}" data-set="driverTier" data-val="핵심3대">핵심 3대</button>
               <button class="seg-btn ${c.driverTier==="표준"?"active":""}" data-set="driverTier" data-val="표준">표준(자부상 포함)</button>
               <button class="seg-btn ${c.driverTier==="자부상강화"?"active":""}" data-set="driverTier" data-val="자부상강화">자부상·상해 강화</button>
             </div>
@@ -2124,7 +2176,6 @@
           </div>
         `;
       } else {
-        // 치매/간병, 암, 건강/종합, 치아, 전체
         const isDental = activeCat === "치아보험";
         const isCare = activeCat === "치매/간병보험";
         const showMaturityRow = isCare || activeCat === "암보험" || activeCat === "건강/종합보험" || activeCat === "전체";
@@ -2160,15 +2211,13 @@
       el.filterAccBody.innerHTML = `
         ${inner}
         <div class="flt-foot">
-          <span class="flt-hint">※ 나이·만기·보장 조건을 바꾸면 예상 보험료가 실시간 재계산됩니다.</span>
-          <button type="button" class="flt-reset-btn" id="btnResetCond">🔄 조건 초기화</button>
+          <span class="flt-hint">※ 나이·만기·보장 조건 변경 시 예상 보험료가 실시간 계산됩니다.</span>
+          <button type="button" class="flt-reset-btn" id="btnResetCond">🔄 초기화</button>
         </div>
       `;
 
       const jumpCarBtn = document.getElementById("btnJumpCarFilter");
-      if (jumpCarBtn) {
-        jumpCarBtn.addEventListener("click", () => selectCategory("자동차보험", true));
-      }
+      if (jumpCarBtn) jumpCarBtn.addEventListener("click", () => selectCategory("자동차보험", true));
 
       const ageInput = document.getElementById("ageDirectInput");
       if (ageInput) {
@@ -2180,40 +2229,18 @@
       }
 
       el.filterAccBody.querySelectorAll("[data-set]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.cond[btn.dataset.set] = btn.dataset.val;
-          renderAll();
-        });
+        btn.addEventListener("click", () => { state.cond[btn.dataset.set] = btn.dataset.val; renderAll(); });
       });
-
       el.filterAccBody.querySelectorAll("[data-set-num]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.cond[btn.dataset.setNum] = btn.dataset.val === "" ? null : Number(btn.dataset.val);
-          renderAll();
-        });
+        btn.addEventListener("click", () => { state.cond[btn.dataset.setNum] = btn.dataset.val === "" ? null : Number(btn.dataset.val); renderAll(); });
       });
-
       el.filterAccBody.querySelectorAll("[data-toggle]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const k = btn.dataset.toggle;
-          state.cond[k] = !state.cond[k];
-          renderAll();
-        });
+        btn.addEventListener("click", () => { const k = btn.dataset.toggle; state.cond[k] = !state.cond[k]; renderAll(); });
       });
-
       el.filterAccBody.querySelectorAll("[data-toggle-val]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const k = btn.dataset.toggleVal;
-          const v = btn.dataset.val;
-          state.cond[k] = state.cond[k] === v ? "전체" : v;
-          renderAll();
-        });
+        btn.addEventListener("click", () => { const k = btn.dataset.toggleVal; const v = btn.dataset.val; state.cond[k] = state.cond[k] === v ? "전체" : v; renderAll(); });
       });
-
-      document.getElementById("btnResetCond").addEventListener("click", () => {
-        state.cond = defaultConditions();
-        renderAll();
-      });
+      document.getElementById("btnResetCond").addEventListener("click", () => { state.cond = defaultConditions(); renderAll(); });
     }
 
     /* ==================== Scoring & Filtering ==================== */
@@ -2224,7 +2251,6 @@
         catStats[p.category].minP = Math.min(catStats[p.category].minP, p.monthlyPrice);
         catStats[p.category].maxP = Math.max(catStats[p.category].maxP, p.monthlyPrice);
       }
-
       return list.map(p => {
         if (p.category === "저축성/연금보험" && p.savingsInfo) {
           const si = p.savingsInfo;
@@ -2233,31 +2259,24 @@
           const bankPts = si.vsBankDiff >= 0 ? Math.min(100, 82 + Math.round(si.vsBankDiff / 120000)) : 70;
           const recPts = si.principalRecovery.includes("1개월") ? 96 : (si.principalRecovery.includes("1~2개월") ? 91 : 84);
           const popPts = p.popularityScore || 80;
-          const recScore = Math.round(yieldPts * 0.36 + bankPts * 0.24 + recPts * 0.22 + popPts * 0.18);
-          return { ...p, _recScore: recScore };
+          return { ...p, _recScore: Math.round(yieldPts * 0.36 + bankPts * 0.24 + recPts * 0.22 + popPts * 0.18) };
         }
-
         const st = catStats[p.category] || { minP: p.monthlyPrice, maxP: p.monthlyPrice };
-        const pricePts = st.maxP > st.minP
-          ? Math.round(100 - ((p.monthlyPrice - st.minP) / (st.maxP - st.minP)) * 34)
-          : 94;
+        const pricePts = st.maxP > st.minP ? Math.round(100 - ((p.monthlyPrice - st.minP) / (st.maxP - st.minP)) * 34) : 94;
         const covPts = p.coverageScore || 85;
         const popPts = p.popularityScore || 75;
-        const recScore = Math.round(pricePts * 0.36 + covPts * 0.36 + popPts * 0.28);
-        return { ...p, _recScore: recScore };
+        return { ...p, _recScore: Math.round(pricePts * 0.36 + covPts * 0.36 + popPts * 0.28) };
       });
     }
 
     function matchesMaturityCondition(p, wantMat) {
       if (!wantMat || wantMat === "전체") return true;
       const supp = p.supportedMaturities || [p.maturity];
-      if (wantMat === "10년 갱신") {
-        return !p.tags?.nonRenewal && (p.payTerm.includes("10년 갱신") || p.maturity.includes("10년"));
-      }
+      if (wantMat === "10년 갱신") return !p.tags?.nonRenewal && (p.payTerm.includes("10년 갱신") || p.maturity.includes("10년"));
       return supp.some(m => m === wantMat || m.includes(wantMat));
     }
 
-    function getFilteredProducts(activeCat) {
+    function getFilteredProducts() {
       const q = state.search.trim();
       const c = state.cond;
 
@@ -2276,7 +2295,6 @@
             if (!matchesKoreanQuery(combined, q)) return false;
           }
 
-          // Category-specific filter checks
           if (p.category === "자동차보험") {
             if (c.carBig4Only && !(p.featureTags || []).includes("빅4 대형보상망")) return false;
           } else if (p.category === "운전자보험") {
@@ -2317,7 +2335,6 @@
             if (c.petSpecies === "반려견" && !(p.featureTags || []).includes("반려견 전용")) return false;
             if (c.petSpecies === "반려묘" && !(p.featureTags || []).includes("반려묘 전용")) return false;
           } else {
-            // 치매/간병, 암, 건강/종합, 치아
             if (c.age !== null && p.maxJoinAge < c.age) return false;
             if (c.maturity !== "전체" && !matchesMaturityCondition(p, c.maturity)) return false;
             if (c.renewal === "비갱신" && !p.tags?.nonRenewal) return false;
@@ -2356,6 +2373,9 @@
       const isFav = state.favorites.has(p.id);
       const inCmp = state.compareIds.includes(p.id);
       const hlBadge = getSingleHighlightBadge(p, isCheapest, isTopRec);
+      const catBadge = state.category === "전체"
+        ? `<span class="badge-cat">${escapeHtml(SHORT_CAT_LABELS[p.category] || p.category)}</span>`
+        : "";
 
       if (p.category === "저축성/연금보험" && p.savingsInfo) {
         const si = p.savingsInfo;
@@ -2369,29 +2389,37 @@
             <div class="card-top">
               <div class="card-badges">
                 <span class="badge-ins">${escapeHtml(p.insurer)}</span>
+                ${catBadge}
                 ${hlBadge}
               </div>
               <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${escapeHtml(p.id)}">${isFav ? "★" : "☆"}</button>
             </div>
 
             <h3 class="card-name">${escapeHtml(p.name)}${payLabel}</h3>
+            <p class="card-summary">${escapeHtml(p.summary)}</p>
 
-            <div class="card-price-block">
-              <div class="card-price-main"><span>월</span>${formatWon(p.monthlyPrice)}</div>
-              <div class="card-price-sub sav-yield">세후 연 ${si.effectiveAnnualRate.toFixed(2)}% · ${escapeHtml(si.subType.split(" ")[0])}</div>
-              <div class="sav-bank-mini ${si.vsBankDiff >= 0 ? "plus" : ""}">🏦 ${bankDiffTxt}</div>
-            </div>
-
-            <div class="card-foot">
-              <span class="mini-score">10년 ${formatMan(si.totalWithCredit)}</span>
-              <button class="compare-toggle ${inCmp ? "selected" : ""}" data-cmp="${escapeHtml(p.id)}">${inCmp ? "✓ 담김" : "+ 비교"}</button>
+            <div class="card-bottom">
+              <div class="price-col">
+                <div class="card-price-main"><span class="price-unit">월</span>${formatWon(p.monthlyPrice)}</div>
+                <div class="card-price-sub sav-yield">세후 연 ${si.effectiveAnnualRate.toFixed(2)}% · 10년 ${formatMan(si.totalWithCredit)}원</div>
+                <div class="sav-bank-mini ${si.vsBankDiff >= 0 ? "plus" : ""}">🏦 ${bankDiffTxt}</div>
+              </div>
+              <div class="action-col">
+                <span class="mini-score">인기 ${p.popularityScore || 80}점</span>
+                <button class="compare-toggle ${inCmp ? "selected" : ""}" data-cmp="${escapeHtml(p.id)}">${inCmp ? "✓ 담김" : "+ 비교"}</button>
+              </div>
             </div>
           </article>
         `;
       }
 
+      const oneTime = isOneTimeProduct(p);
+      const unitHtml = oneTime
+        ? `<span class="price-unit onetime">1회</span>`
+        : `<span class="price-unit">월</span>`;
+
       const priceSub = p.annualPrice
-        ? `<div class="card-price-sub">(연 ${formatWon(p.annualPrice)})</div>`
+        ? `<div class="card-price-sub">연 ${formatWon(p.annualPrice)} · ${escapeHtml(p.maturity)}</div>`
         : `<div class="card-price-sub">${escapeHtml(p.payTerm)} · ${escapeHtml(p.maturity)}</div>`;
 
       const footMetric = state.sort === "recommendDesc"
@@ -2403,21 +2431,24 @@
           <div class="card-top">
             <div class="card-badges">
               <span class="badge-ins">${escapeHtml(p.insurer)}</span>
+              ${catBadge}
               ${hlBadge}
             </div>
             <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${escapeHtml(p.id)}">${isFav ? "★" : "☆"}</button>
           </div>
 
           <h3 class="card-name">${escapeHtml(p.name)}</h3>
+          <p class="card-summary">${escapeHtml(p.summary)}</p>
 
-          <div class="card-price-block">
-            <div class="card-price-main"><span>월</span>${formatWon(p.monthlyPrice)}</div>
-            ${priceSub}
-          </div>
-
-          <div class="card-foot">
-            <span class="mini-score">${footMetric}</span>
-            <button class="compare-toggle ${inCmp ? "selected" : ""}" data-cmp="${escapeHtml(p.id)}">${inCmp ? "✓ 담김" : "+ 비교"}</button>
+          <div class="card-bottom">
+            <div class="price-col">
+              <div class="card-price-main">${unitHtml}${formatWon(p.monthlyPrice)}</div>
+              ${priceSub}
+            </div>
+            <div class="action-col">
+              <span class="mini-score">${footMetric}</span>
+              <button class="compare-toggle ${inCmp ? "selected" : ""}" data-cmp="${escapeHtml(p.id)}">${inCmp ? "✓ 담김" : "+ 비교"}</button>
+            </div>
           </div>
         </article>
       `;
@@ -2427,8 +2458,11 @@
       const activeCat = getActiveViewCategory();
       const isSavView = activeCat === "저축성/연금보험";
 
-      const list = getFilteredProducts(activeCat);
+      el.headerTotalPill.textContent = `${state.products.length}개`;
+
+      const list = getFilteredProducts();
       renderFilterPanel(activeCat, list);
+      syncViewToggleUI();
 
       el.btnFavFilter.classList.toggle("fav-on", state.onlyFavorites);
       el.btnFavFilter.innerHTML = `${state.onlyFavorites ? "★" : "☆"} <span id="favCount">${state.favorites.size}</span>`;
@@ -2442,6 +2476,7 @@
       if (!NON_AGE_CATEGORIES.has(activeCat) && state.cond.age !== null) noteParts.push(`만 ${state.cond.age}세 가입가능`);
       if (state.cond.maturity !== "전체" && (MATURITY_CATEGORIES.has(activeCat) || activeCat === "전체")) noteParts.push(state.cond.maturity);
       el.ageFilteredNote.textContent = noteParts.join(" · ");
+      el.ageFilteredNote.classList.toggle("show", noteParts.length > 0);
 
       if (!list.length) {
         el.cardGrid.innerHTML = `<div class="empty-state">선택한 나이·만기·조건에 맞는 보험 상품이 없습니다.<br><span style="font-size:12px;">필터를 열어 조건을 완화하거나 초기화해 보세요.</span></div>`;
@@ -2483,13 +2518,9 @@
 
     function toggleCompare(id) {
       const idx = state.compareIds.indexOf(id);
-      if (idx >= 0) {
-        state.compareIds.splice(idx, 1);
-      } else {
-        if (state.compareIds.length >= 3) {
-          alert("최대 3개까지 비교할 수 있습니다.");
-          return;
-        }
+      if (idx >= 0) state.compareIds.splice(idx, 1);
+      else {
+        if (state.compareIds.length >= 3) { alert("최대 3개까지 비교할 수 있습니다."); return; }
         state.compareIds.push(id);
       }
       renderAll();
@@ -2505,12 +2536,7 @@
         const raw = state.products.find(x => x.id === id);
         if (!raw) return "";
         const p = getEffectiveProduct(raw);
-        return `
-          <span class="slot-chip">
-            <span><strong>${escapeHtml(p.insurer)}</strong></span>
-            <button class="slot-remove" data-rm="${escapeHtml(id)}">✕</button>
-          </span>
-        `;
+        return `<span class="slot-chip"><span><strong>${escapeHtml(p.insurer)}</strong></span><button class="slot-remove" data-rm="${escapeHtml(id)}">✕</button></span>`;
       }).join("") + `<span style="font-size:11px; color:#94a3b8;">${state.compareIds.length}/3</span>`;
 
       el.compareSlots.querySelectorAll("[data-rm]").forEach(btn => {
@@ -2540,59 +2566,24 @@
           : `<strong>${formatMan(si.expectedPayout10y)}원</strong>`;
 
         el.detailBody.innerHTML = `
-          <p style="margin:0 0 8px; color:#334155; font-weight:700; font-size:13px;">${escapeHtml(p.summary)}</p>
-          <div style="font-size:11.5px; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:6px 9px; margin-bottom:9px; font-weight:600;">
-            📌 ${escapeHtml(p.priceNote)}
-          </div>
+          <p style="margin:0 0 8px; color:#334155; font-weight:700; font-size:13.5px;">${escapeHtml(p.summary)}</p>
+          <div style="font-size:11.8px; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:9px; padding:7px 10px; margin-bottom:9px; font-weight:600;">📌 ${escapeHtml(p.priceNote)}</div>
           ${uniqueHtml}
-
           <div class="spec-grid">
-            <div class="spec-box">
-              <div class="spec-label">월 적립 보험료</div>
-              <div class="spec-val" style="color:#2563eb;">월 ${formatWon(p.monthlyPrice)}</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">세후 연 수익률</div>
-              <div class="spec-val" style="color:#059669;">연 ${si.effectiveAnnualRate.toFixed(2)}%</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">원금 회복 시점</div>
-              <div class="spec-val" style="font-size:11.5px;">${escapeHtml(si.principalRecovery)}</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">은행 적금 대비</div>
-              <div class="spec-val" style="color:${si.vsBankDiff >= 0 ? "#059669" : "#64748b"};">${formatManSigned(si.vsBankDiff)}원</div>
-            </div>
+            <div class="spec-box"><div class="spec-label">월 적립 보험료</div><div class="spec-val" style="color:#2563eb;">월 ${formatWon(p.monthlyPrice)}</div></div>
+            <div class="spec-box"><div class="spec-label">세후 연 수익률</div><div class="spec-val" style="color:#059669;">연 ${si.effectiveAnnualRate.toFixed(2)}%</div></div>
+            <div class="spec-box"><div class="spec-label">원금 회복 시점</div><div class="spec-val" style="font-size:11.8px;">${escapeHtml(si.principalRecovery)}</div></div>
+            <div class="spec-box"><div class="spec-label">은행 적금 대비</div><div class="spec-val" style="color:${si.vsBankDiff >= 0 ? "#059669" : "#64748b"};">${formatManSigned(si.vsBankDiff)}원</div></div>
           </div>
-
           <h4 style="margin:10px 0 4px; font-size:13px;">💰 10년 만기 1:1 비교 (이 보험 vs 은행 예·적금)</h4>
           <table class="mini-matrix">
-            <thead>
-              <tr>
-                <th>구분</th>
-                <th>총 원금</th>
-                <th>세후 연%</th>
-                <th>10년 실수령</th>
-              </tr>
-            </thead>
+            <thead><tr><th>구분</th><th>총 원금</th><th>세후 연%</th><th>10년 실수령</th></tr></thead>
             <tbody>
-              <tr class="highlight-row">
-                <td><strong>이 보험 (${escapeHtml(p.payTerm)})</strong></td>
-                <td>${formatMan(si.principalTotal)}원</td>
-                <td style="color:#059669;"><strong>${si.effectiveAnnualRate.toFixed(2)}%</strong></td>
-                <td>${insPayoutCell}</td>
-              </tr>
-              <tr>
-                <td><strong>🏦 은행 적금</strong><div class="mat-sub">(세전 3.0%)</div></td>
-                <td>${formatMan(si.principalTotal)}원</td>
-                <td>${si.bankBenchmarkRate}%</td>
-                <td><strong>${formatMan(si.bankBenchmarkPayout)}원</strong><div class="mat-sub">(이자세 15.4% 차감)</div></td>
-              </tr>
+              <tr class="highlight-row"><td><strong>이 보험 (${escapeHtml(p.payTerm)})</strong></td><td>${formatMan(si.principalTotal)}원</td><td style="color:#059669;"><strong>${si.effectiveAnnualRate.toFixed(2)}%</strong></td><td>${insPayoutCell}</td></tr>
+              <tr><td><strong>🏦 은행 적금</strong><div class="mat-sub">(세전 3.0%)</div></td><td>${formatMan(si.principalTotal)}원</td><td>${si.bankBenchmarkRate}%</td><td><strong>${formatMan(si.bankBenchmarkPayout)}원</strong><div class="mat-sub">(이자세 15.4% 차감)</div></td></tr>
             </tbody>
           </table>
-
           <div class="bestfor-box"><strong>💡 추천 대상:</strong> ${escapeHtml(si.bestFor)}</div>
-
           <h4 style="margin:8px 0 4px; font-size:13px; color:#b45309;">⚠️ 유의사항</h4>
           <ul class="detail-list">${(p.cautions || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
         `;
@@ -2611,15 +2602,7 @@
           carMatrixHtml = `
             <h4 style="margin:10px 0 4px; font-size:12.5px; color:#1e3a8a;">🚗 대물 한도 · 자차 여부별 예상 보험료 (${escapeHtml(cur.carDriver)} · ${escapeHtml(cur.carAge)} · 연 ${escapeHtml(cur.carMileage)})</h4>
             <table class="mini-matrix">
-              <thead>
-                <tr>
-                  <th>구분</th>
-                  <th>대물 2억</th>
-                  <th>대물 3억</th>
-                  <th>대물 5억</th>
-                  <th>대물 10억</th>
-                </tr>
-              </thead>
+              <thead><tr><th>구분</th><th>대물 2억</th><th>대물 3억</th><th>대물 5억</th><th>대물 10억</th></tr></thead>
               <tbody>
                 <tr><th>자차 포함</th>${makeRow("include")}</tr>
                 <tr><th>자차 제외</th>${makeRow("exclude")}</tr>
@@ -2629,50 +2612,39 @@
         }
 
         const suppMatText = (raw.supportedMaturities && raw.supportedMaturities.length > 1)
-          ? `<div style="font-size:11.5px; color:#334155; margin-bottom:8px;"><strong>📅 선택 가능 만기:</strong> ${raw.supportedMaturities.map(escapeHtml).join(" / ")}</div>`
+          ? `<div style="font-size:11.8px; color:#334155; margin-bottom:8px;"><strong>📅 선택 가능 만기:</strong> ${raw.supportedMaturities.map(escapeHtml).join(" / ")}</div>`
           : "";
 
         let fourthSpec;
         if (p.category === "펫보험") {
-          fourthSpec = `<div class="spec-box"><div class="spec-label">가입 가능(펫)</div><div class="spec-val" style="font-size:12px;">만 ${p.maxJoinAge}세까지</div></div>`;
+          fourthSpec = `<div class="spec-box"><div class="spec-label">가입 가능(펫)</div><div class="spec-val" style="font-size:12.5px;">만 ${p.maxJoinAge}세까지</div></div>`;
         } else if (NON_AGE_CATEGORIES.has(p.category)) {
-          fourthSpec = `<div class="spec-box"><div class="spec-label">보장 기간</div><div class="spec-val" style="font-size:12px;">${escapeHtml(p.maturity)}</div></div>`;
+          fourthSpec = `<div class="spec-box"><div class="spec-label">보장 기간</div><div class="spec-val" style="font-size:12.5px;">${escapeHtml(p.maturity)}</div></div>`;
         } else {
           fourthSpec = `<div class="spec-box"><div class="spec-label">가입 가능 연령</div><div class="spec-val">최대 ${p.maxJoinAge}세</div></div>`;
         }
 
+        const oneTime = isOneTimeProduct(p);
         el.detailBody.innerHTML = `
-          <p style="margin:0 0 8px; color:#334155; font-weight:700; font-size:13px;">${escapeHtml(p.summary)}</p>
-          <div style="font-size:11.5px; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:6px 9px; margin-bottom:9px; font-weight:600;">
-            📌 ${escapeHtml(p.priceNote || "표준 기준")}
-          </div>
+          <p style="margin:0 0 8px; color:#334155; font-weight:700; font-size:13.5px;">${escapeHtml(p.summary)}</p>
+          <div style="font-size:11.8px; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:7px 10px; margin-bottom:9px; font-weight:600;">📌 ${escapeHtml(p.priceNote || "표준 기준")}</div>
           ${suppMatText}
           ${uniqueHtml}
-
           <div class="spec-grid">
             <div class="spec-box">
-              <div class="spec-label">${p.annualPrice ? "월 환산 (연 납부)" : "월 예상 보험료"}</div>
+              <div class="spec-label">${oneTime ? "1회 일시납 보험료" : (p.annualPrice ? "월 환산 (연 납부)" : "월 예상 보험료")}</div>
               <div class="spec-val" style="color:#2563eb;">
-                월 ${formatWon(p.monthlyPrice)}
+                ${oneTime ? "1회 " : "월 "}${formatWon(p.monthlyPrice)}
                 ${p.annualPrice ? `<div style="font-size:11px;color:#475569;">(연 ${formatWon(p.annualPrice)})</div>` : ""}
               </div>
             </div>
-            <div class="spec-box">
-              <div class="spec-label">${p.category === "자동차보험" ? "보상·출동" : "보장 점수"}</div>
-              <div class="spec-val">${p.coverageScore} / 100</div>
-            </div>
-            <div class="spec-box">
-              <div class="spec-label">가입 인기</div>
-              <div class="spec-val" style="color:#ea580c;">${p.popularityScore || 75} / 100</div>
-            </div>
+            <div class="spec-box"><div class="spec-label">${p.category === "자동차보험" ? "보상·출동" : "보장 점수"}</div><div class="spec-val">${p.coverageScore} / 100</div></div>
+            <div class="spec-box"><div class="spec-label">가입 인기</div><div class="spec-val" style="color:#ea580c;">${p.popularityScore || 75} / 100</div></div>
             ${fourthSpec}
           </div>
-
           ${carMatrixHtml}
-
           <h4 style="margin:8px 0 4px; font-size:13px;">🛡️ 주요 보장</h4>
           <ul class="detail-list">${(p.coverages || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
-
           <h4 style="margin:8px 0 4px; font-size:13px; color:#b45309;">⚠️ 유의사항</h4>
           <ul class="detail-list">${(p.cautions || []).map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
         `;
@@ -2729,11 +2701,9 @@
     function analyzeSavingsCompared(items) {
       const w = SAVINGS_WEIGHT_PRESETS[state.weightMode] || SAVINGS_WEIGHT_PRESETS.balanced;
       const effs = items.map(x => x.savingsInfo.effectiveAnnualRate + (x.savingsInfo.taxCreditTotal > 0 ? 1.4 : 0));
-      const maxEff = Math.max(...effs);
-      const minEff = Math.min(...effs);
+      const maxEff = Math.max(...effs), minEff = Math.min(...effs);
       const bankDiffs = items.map(x => x.savingsInfo.vsBankDiff);
-      const maxDiff = Math.max(...bankDiffs);
-      const minDiff = Math.min(...bankDiffs);
+      const maxDiff = Math.max(...bankDiffs), minDiff = Math.min(...bankDiffs);
 
       const rawList = items.map((p, i) => {
         const si = p.savingsInfo;
@@ -2749,19 +2719,11 @@
         if (si.vsBankDiff < 0) cons.push(`은행 적금 대비 ${formatManSigned(si.vsBankDiff)}원`);
         if (p.cautions && p.cautions[0]) cons.push(p.cautions[0]);
 
-        return {
-          product: p,
-          totalScore,
-          effPts, bankPts, safetyPts, popPts,
-          breakdown: `수익${effPts} · 은행비교${bankPts} · 원금${safetyPts} · 인기${popPts}`,
-          pros: uniquePros,
-          cons: cons.slice(0, 2)
-        };
+        return { product: p, totalScore, effPts, bankPts, safetyPts, popPts, breakdown: `수익${effPts} · 은행비교${bankPts} · 원금${safetyPts} · 인기${popPts}`, pros: uniquePros, cons: cons.slice(0, 2) };
       });
 
       const sorted = [...rawList].sort((a, b) => b.totalScore - a.totalScore || b.effPts - a.effPts);
-      const first = sorted[0];
-      const second = sorted[1];
+      const first = sorted[0], second = sorted[1];
 
       sorted.forEach((item, idx) => {
         item.rank = idx + 1;
@@ -2781,20 +2743,16 @@
           if (first.bankPts - item.bankPts >= 5) diffs.push(`10년 실수령 적음`);
           if (first.safetyPts - item.safetyPts >= 4) diffs.push(`원금회복 느림`);
           if (first.popPts - item.popPts >= 5 && !diffs.length) diffs.push(`가입 선호도 차이`);
-          item.scoreReason = scoreGap === 0
-            ? `1위와 동점 (수익 효율 미세 차이)`
-            : `1위보다 -${scoreGap}점 (${diffs.slice(0, 2).join(" · ") || "종합 밸런스 미세 차이"})`;
+          item.scoreReason = scoreGap === 0 ? `1위와 동점 (수익 효율 미세 차이)` : `1위보다 -${scoreGap}점 (${diffs.slice(0, 2).join(" · ") || "종합 밸런스 미세 차이"})`;
         }
       });
-
       return sorted;
     }
 
     function analyzeProtectionCompared(items) {
       const weights = WEIGHT_PRESETS[state.weightMode] || WEIGHT_PRESETS.balanced;
       const prices = items.map(x => x.monthlyPrice);
-      const minP = Math.min(...prices);
-      const maxP = Math.max(...prices);
+      const minP = Math.min(...prices), maxP = Math.max(...prices);
       const allCar = items.every(x => x.category === "자동차보험");
       const covLabel = allCar ? "보상망" : "보장력";
 
@@ -2803,40 +2761,27 @@
         const covPts = p.coverageScore;
         const popPts = p.popularityScore || 75;
         const totalScore = Math.round(pricePts * weights.price + covPts * weights.coverage + popPts * weights.pop);
-
-        const uniquePros = (p.uniqueStrengths && p.uniqueStrengths.length)
-          ? p.uniqueStrengths.slice(0, 2)
-          : [p.summary];
-
+        const uniquePros = (p.uniqueStrengths && p.uniqueStrengths.length) ? p.uniqueStrengths.slice(0, 2) : [p.summary];
         const cons = [];
-        if (maxP > minP && p.monthlyPrice - minP >= 1500) {
-          cons.push(`최저가 대비 월 +${formatWon(p.monthlyPrice - minP)}`);
-        }
+        if (maxP > minP && p.monthlyPrice - minP >= 1500) cons.push(`최저가 대비 ${isOneTimeProduct(p) ? "1회" : "월"} +${formatWon(p.monthlyPrice - minP)}`);
         if (p.cautions && p.cautions[0]) cons.push(p.cautions[0]);
 
-        return {
-          product: p,
-          totalScore,
-          pricePts, covPts, popPts,
-          breakdown: `가격${pricePts} · ${covLabel}${covPts} · 인기${popPts}`,
-          pros: uniquePros,
-          cons: cons.slice(0, 2)
-        };
+        return { product: p, totalScore, pricePts, covPts, popPts, breakdown: `가격${pricePts} · ${covLabel}${covPts} · 인기${popPts}`, pros: uniquePros, cons: cons.slice(0, 2) };
       });
 
       const sorted = [...rawList].sort((a, b) => b.totalScore - a.totalScore || a.product.monthlyPrice - b.product.monthlyPrice);
-      const first = sorted[0];
-      const second = sorted[1];
+      const first = sorted[0], second = sorted[1];
 
       sorted.forEach((item, idx) => {
         item.rank = idx + 1;
         const p = item.product;
+        const unit = isOneTimeProduct(p) ? "1회" : "월";
         if (idx === 0) {
           const wins = [];
           const priceDiff = second.product.monthlyPrice - p.monthlyPrice;
           const covDiff = item.covPts - second.covPts;
           const popDiff = item.popPts - second.popPts;
-          if (priceDiff >= 1000) wins.push(`2위보다 월 ${formatWon(priceDiff)} 저렴`);
+          if (priceDiff >= 1000) wins.push(`2위보다 ${unit} ${formatWon(priceDiff)} 저렴`);
           if (covDiff >= 3) wins.push(`${covLabel} +${covDiff}점 우세`);
           if (popDiff >= 5 && wins.length < 2) wins.push(`가입 인기·신뢰 우세`);
           if (!wins.length) wins.push(`가격·${covLabel}·인기 종합 밸런스 1위`);
@@ -2847,32 +2792,22 @@
           const covGap = first.covPts - item.covPts;
           const popGap = first.popPts - item.popPts;
           const parts = [];
-          if (priceGap >= 1000) parts.push(`월 +${formatWon(priceGap)} 비쌈`);
+          if (priceGap >= 1000) parts.push(`${unit} +${formatWon(priceGap)} 비쌈`);
           if (covGap >= 3) parts.push(`${covLabel} -${covGap}점`);
           if (popGap >= 5 && parts.length < 2) parts.push(`인기 -${popGap}점`);
           if (priceGap <= -1000 && parts.length) {
-            item.scoreReason = `월 ${formatWon(Math.abs(priceGap))} 저렴하지만 ${parts.join("·")}로 -${scoreGap}점`;
+            item.scoreReason = `${unit} ${formatWon(Math.abs(priceGap))} 저렴하지만 ${parts.join("·")}로 -${scoreGap}점`;
           } else {
-            item.scoreReason = scoreGap === 0
-              ? `1위와 동점 (보험료 미세 차이)`
-              : `1위보다 -${scoreGap}점 (${parts.slice(0, 2).join(" · ") || "세부 항목 미세 차이"})`;
+            item.scoreReason = scoreGap === 0 ? `1위와 동점 (보험료 미세 차이)` : `1위보다 -${scoreGap}점 (${parts.slice(0, 2).join(" · ") || "세부 항목 미세 차이"})`;
           }
         }
       });
-
       return sorted;
     }
 
     function openCompareModal() {
-      const items = state.compareIds
-        .map(id => state.products.find(p => p.id === id))
-        .filter(Boolean)
-        .map(getEffectiveProduct);
-
-      if (items.length < 2) {
-        alert("최소 2개 이상 비교함에 담아주세요.");
-        return;
-      }
+      const items = state.compareIds.map(id => state.products.find(p => p.id === id)).filter(Boolean).map(getEffectiveProduct);
+      if (items.length < 2) { alert("최소 2개 이상 비교함에 담아주세요."); return; }
 
       const allSavings = items.every(x => x.category === "저축성/연금보험" && x.savingsInfo);
       const rankIcons = { 1: "🥇 1위", 2: "🥈 2위", 3: "🥉 3위" };
@@ -2888,76 +2823,21 @@
       if (allSavings) {
         if (!SAVINGS_WEIGHT_PRESETS[state.weightMode]) state.weightMode = "balanced";
         const analyzed = analyzeSavingsCompared(items);
-        const weightHtml = Object.entries(SAVINGS_WEIGHT_PRESETS).map(([key, cfg]) => `
-          <button class="weight-pill ${state.weightMode === key ? "active" : ""}" data-w="${key}">${cfg.label}</button>
-        `).join("");
+        const weightHtml = Object.entries(SAVINGS_WEIGHT_PRESETS).map(([key, cfg]) => `<button class="weight-pill ${state.weightMode === key ? "active" : ""}" data-w="${key}">${cfg.label}</button>`).join("");
 
         el.compareBody.innerHTML = `
-          <div class="cmp-controls">
-            <div class="weight-bar">${weightHtml}</div>
-            ${zoomControlsHtml}
-          </div>
-
+          <div class="cmp-controls"><div class="weight-bar">${weightHtml}</div>${zoomControlsHtml}</div>
           <div class="cmp-table-wrap zoom-${state.compareZoom}" id="cmpTableWrap">
             <table class="cmp-table">
-              <thead>
-                <tr>
-                  <th class="cmp-row-label">항목</th>
-                  ${analyzed.map(a => `
-                    <th class="${a.rank === 1 ? "winner-col" : ""}">
-                      <div style="font-size:10px; color:#059669;">${escapeHtml(a.product.insurer)}</div>
-                      <div>${escapeHtml(a.product.name)} <span style="color:#047857;">(${escapeHtml(a.product.payTerm)})</span></div>
-                    </th>
-                  `).join("")}
-                </tr>
-              </thead>
+              <thead><tr><th class="cmp-row-label">항목</th>${analyzed.map(a => `<th class="${a.rank === 1 ? "winner-col" : ""}"><div style="font-size:10px; color:#059669;">${escapeHtml(a.product.insurer)}</div><div>${escapeHtml(a.product.name)} <span style="color:#047857;">(${escapeHtml(a.product.payTerm)})</span></div></th>`).join("")}</tr></thead>
               <tbody>
-                <tr class="score-top-row">
-                  <th class="cmp-row-label">🏆 점수<br>· 이유</th>
-                  ${analyzed.map(a => `
-                    <td class="${a.rank === 1 ? "winner-cell" : ""}">
-                      <div class="score-cell-head">
-                        <span class="score-num ${a.rank === 1 ? "first" : ""}">${a.totalScore}점</span>
-                        <span class="rank-pill r${a.rank}">${rankIcons[a.rank]}</span>
-                      </div>
-                      <div class="score-bar-bg">
-                        <div class="score-bar-fill ${a.rank === 1 ? "first" : ""}" style="width:${a.totalScore}%"></div>
-                      </div>
-                      <div class="score-reason-box ${a.rank === 1 ? "win" : "sub"}">${escapeHtml(a.scoreReason)}</div>
-                      <div class="score-breakdown">${escapeHtml(a.breakdown)}</div>
-                    </td>
-                  `).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">월 납입</th>
-                  ${analyzed.map(a => `<td><strong style="color:#2563eb;">월 ${formatWon(a.product.monthlyPrice)}</strong><div style="font-size:10px;color:#64748b;">${escapeHtml(a.product.payTerm)} · 원금 ${formatMan(a.product.savingsInfo.principalTotal)}</div></td>`).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">세후 연%</th>
-                  ${analyzed.map(a => `<td><strong style="color:#059669;">연 ${a.product.savingsInfo.effectiveAnnualRate.toFixed(2)}%</strong><div style="font-size:10px;color:#64748b;">공시 ${a.product.savingsInfo.declaredRate.toFixed(2)}%</div></td>`).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">10년 수령</th>
-                  ${analyzed.map(a => {
-                    const si = a.product.savingsInfo;
-                    return `<td><strong>${formatMan(si.totalWithCredit)}원</strong>${si.taxCreditTotal > 0 ? `<div style="font-size:10px;color:#059669;">(공제 ${formatMan(si.taxCreditTotal)} 포함)</div>` : ""}</td>`;
-                  }).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">vs 은행<br>(2.54%)</th>
-                  ${analyzed.map(a => {
-                    const si = a.product.savingsInfo;
-                    return `<td><strong style="color:${si.vsBankDiff >= 0 ? "#059669" : "#64748b"};">${formatManSigned(si.vsBankDiff)}원</strong></td>`;
-                  }).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">✨ 고유<br>특장점</th>
-                  ${analyzed.map(a => `<td><ul class="pros-list">${a.pros.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></td>`).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">유의점</th>
-                  ${analyzed.map(a => `<td><ul class="cons-list">${a.cons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></td>`).join("")}
-                </tr>
+                <tr class="score-top-row"><th class="cmp-row-label">🏆 점수<br>· 이유</th>${analyzed.map(a => `<td class="${a.rank === 1 ? "winner-cell" : ""}"><div class="score-cell-head"><span class="score-num ${a.rank === 1 ? "first" : ""}">${a.totalScore}점</span><span class="rank-pill r${a.rank}">${rankIcons[a.rank]}</span></div><div class="score-bar-bg"><div class="score-bar-fill ${a.rank === 1 ? "first" : ""}" style="width:${a.totalScore}%"></div></div><div class="score-reason-box ${a.rank === 1 ? "win" : "sub"}">${escapeHtml(a.scoreReason)}</div><div class="score-breakdown">${escapeHtml(a.breakdown)}</div></td>`).join("")}</tr>
+                <tr><th class="cmp-row-label">월 납입</th>${analyzed.map(a => `<td><strong style="color:#2563eb;">월 ${formatWon(a.product.monthlyPrice)}</strong><div style="font-size:10px;color:#64748b;">${escapeHtml(a.product.payTerm)} · 원금 ${formatMan(a.product.savingsInfo.principalTotal)}</div></td>`).join("")}</tr>
+                <tr><th class="cmp-row-label">세후 연%</th>${analyzed.map(a => `<td><strong style="color:#059669;">연 ${a.product.savingsInfo.effectiveAnnualRate.toFixed(2)}%</strong><div style="font-size:10px;color:#64748b;">공시 ${a.product.savingsInfo.declaredRate.toFixed(2)}%</div></td>`).join("")}</tr>
+                <tr><th class="cmp-row-label">10년 수령</th>${analyzed.map(a => { const si = a.product.savingsInfo; return `<td><strong>${formatMan(si.totalWithCredit)}원</strong>${si.taxCreditTotal > 0 ? `<div style="font-size:10px;color:#059669;">(공제 ${formatMan(si.taxCreditTotal)} 포함)</div>` : ""}</td>`; }).join("")}</tr>
+                <tr><th class="cmp-row-label">vs 은행<br>(2.54%)</th>${analyzed.map(a => { const si = a.product.savingsInfo; return `<td><strong style="color:${si.vsBankDiff >= 0 ? "#059669" : "#64748b"};">${formatManSigned(si.vsBankDiff)}원</strong></td>`; }).join("")}</tr>
+                <tr><th class="cmp-row-label">✨ 고유<br>특장점</th>${analyzed.map(a => `<td><ul class="pros-list">${a.pros.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></td>`).join("")}</tr>
+                <tr><th class="cmp-row-label">유의점</th>${analyzed.map(a => `<td><ul class="cons-list">${a.cons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></td>`).join("")}</tr>
               </tbody>
             </table>
           </div>
@@ -2968,74 +2848,20 @@
         const minP = Math.min(...items.map(x => x.monthlyPrice));
         const allCar = items.every(x => x.category === "자동차보험");
         const hasAgeRow = items.some(x => !NON_AGE_CATEGORIES.has(x.category));
-
-        const weightHtml = Object.entries(WEIGHT_PRESETS).map(([key, cfg]) => `
-          <button class="weight-pill ${state.weightMode === key ? "active" : ""}" data-w="${key}">${cfg.label}</button>
-        `).join("");
+        const weightHtml = Object.entries(WEIGHT_PRESETS).map(([key, cfg]) => `<button class="weight-pill ${state.weightMode === key ? "active" : ""}" data-w="${key}">${cfg.label}</button>`).join("");
 
         el.compareBody.innerHTML = `
-          <div class="cmp-controls">
-            <div class="weight-bar">${weightHtml}</div>
-            ${zoomControlsHtml}
-          </div>
-
+          <div class="cmp-controls"><div class="weight-bar">${weightHtml}</div>${zoomControlsHtml}</div>
           <div class="cmp-table-wrap zoom-${state.compareZoom}" id="cmpTableWrap">
             <table class="cmp-table">
-              <thead>
-                <tr>
-                  <th class="cmp-row-label">항목</th>
-                  ${analyzed.map(a => `
-                    <th class="${a.rank === 1 ? "winner-col" : ""}">
-                      <div style="font-size:10px; color:#2563eb;">${escapeHtml(a.product.insurer)}</div>
-                      <div>${escapeHtml(a.product.name)}</div>
-                    </th>
-                  `).join("")}
-                </tr>
-              </thead>
+              <thead><tr><th class="cmp-row-label">항목</th>${analyzed.map(a => `<th class="${a.rank === 1 ? "winner-col" : ""}"><div style="font-size:10px; color:#2563eb;">${escapeHtml(a.product.insurer)}</div><div>${escapeHtml(a.product.name)}</div></th>`).join("")}</tr></thead>
               <tbody>
-                <tr class="score-top-row">
-                  <th class="cmp-row-label">🏆 점수<br>· 이유</th>
-                  ${analyzed.map(a => `
-                    <td class="${a.rank === 1 ? "winner-cell" : ""}">
-                      <div class="score-cell-head">
-                        <span class="score-num ${a.rank === 1 ? "first" : ""}">${a.totalScore}점</span>
-                        <span class="rank-pill r${a.rank}">${rankIcons[a.rank]}</span>
-                      </div>
-                      <div class="score-bar-bg">
-                        <div class="score-bar-fill ${a.rank === 1 ? "first" : ""}" style="width:${a.totalScore}%"></div>
-                      </div>
-                      <div class="score-reason-box ${a.rank === 1 ? "win" : "sub"}">${escapeHtml(a.scoreReason)}</div>
-                      <div class="score-breakdown">${escapeHtml(a.breakdown)}</div>
-                    </td>
-                  `).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">보험료</th>
-                  ${analyzed.map(a => `
-                    <td>
-                      <strong style="color:${a.product.monthlyPrice === minP ? "#059669" : "#0f172a"};">월 ${formatWon(a.product.monthlyPrice)}</strong>
-                      ${a.product.annualPrice ? `<div style="font-size:10px;color:#475569;font-weight:700;">(연 ${formatWon(a.product.annualPrice)})</div>` : ""}
-                      <div style="font-size:9.5px;color:#64748b;">${escapeHtml((a.product.priceNote || "").replace("선택 기준: ", "").replace("기준: ", "").slice(0, 28))}</div>
-                    </td>
-                  `).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">✨ 고유<br>특장점</th>
-                  ${analyzed.map(a => `<td><ul class="pros-list">${a.pros.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></td>`).join("")}
-                </tr>
-                <tr>
-                  <th class="cmp-row-label">${allCar ? "보상망" : "보장"} · 인기</th>
-                  ${analyzed.map(a => `<td><strong>${a.product.coverageScore}점</strong> · 인기 <strong>${a.product.popularityScore || 75}점</strong></td>`).join("")}
-                </tr>
-                ${hasAgeRow ? `
-                <tr>
-                  <th class="cmp-row-label">가입·만기</th>
-                  ${analyzed.map(a => `<td>최대 ${a.product.maxJoinAge}세<div style="font-size:10px;color:#64748b;">${escapeHtml(a.product.payTerm)} / ${escapeHtml(a.product.maturity)}</div></td>`).join("")}
-                </tr>` : ""}
-                <tr>
-                  <th class="cmp-row-label">유의점</th>
-                  ${analyzed.map(a => `<td><ul class="cons-list">${a.cons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></td>`).join("")}
-                </tr>
+                <tr class="score-top-row"><th class="cmp-row-label">🏆 점수<br>· 이유</th>${analyzed.map(a => `<td class="${a.rank === 1 ? "winner-cell" : ""}"><div class="score-cell-head"><span class="score-num ${a.rank === 1 ? "first" : ""}">${a.totalScore}점</span><span class="rank-pill r${a.rank}">${rankIcons[a.rank]}</span></div><div class="score-bar-bg"><div class="score-bar-fill ${a.rank === 1 ? "first" : ""}" style="width:${a.totalScore}%"></div></div><div class="score-reason-box ${a.rank === 1 ? "win" : "sub"}">${escapeHtml(a.scoreReason)}</div><div class="score-breakdown">${escapeHtml(a.breakdown)}</div></td>`).join("")}</tr>
+                <tr><th class="cmp-row-label">보험료</th>${analyzed.map(a => `<td><strong style="color:${a.product.monthlyPrice === minP ? "#059669" : "#0f172a"};">${isOneTimeProduct(a.product) ? "1회 " : "월 "}${formatWon(a.product.monthlyPrice)}</strong>${a.product.annualPrice ? `<div style="font-size:10px;color:#475569;font-weight:700;">(연 ${formatWon(a.product.annualPrice)})</div>` : ""}<div style="font-size:9.5px;color:#64748b;">${escapeHtml((a.product.priceNote || "").replace("선택 기준: ", "").replace("기준: ", "").slice(0, 28))}</div></td>`).join("")}</tr>
+                <tr><th class="cmp-row-label">✨ 고유<br>특장점</th>${analyzed.map(a => `<td><ul class="pros-list">${a.pros.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></td>`).join("")}</tr>
+                <tr><th class="cmp-row-label">${allCar ? "보상망" : "보장"} · 인기</th>${analyzed.map(a => `<td><strong>${a.product.coverageScore}점</strong> · 인기 <strong>${a.product.popularityScore || 75}점</strong></td>`).join("")}</tr>
+                ${hasAgeRow ? `<tr><th class="cmp-row-label">가입·만기</th>${analyzed.map(a => `<td>최대 ${a.product.maxJoinAge}세<div style="font-size:10px;color:#64748b;">${escapeHtml(a.product.payTerm)} / ${escapeHtml(a.product.maturity)}</div></td>`).join("")}</tr>` : ""}
+                <tr><th class="cmp-row-label">유의점</th>${analyzed.map(a => `<td><ul class="cons-list">${a.cons.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul></td>`).join("")}</tr>
               </tbody>
             </table>
           </div>
@@ -3043,10 +2869,7 @@
       }
 
       el.compareBody.querySelectorAll("[data-w]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.weightMode = btn.dataset.w;
-          openCompareModal();
-        });
+        btn.addEventListener("click", () => { state.weightMode = btn.dataset.w; openCompareModal(); });
       });
 
       el.compareBody.querySelectorAll("[data-zoom]").forEach(btn => {
@@ -3057,9 +2880,7 @@
             wrap.classList.remove("zoom-100", "zoom-125", "zoom-150");
             wrap.classList.add(`zoom-${state.compareZoom}`);
           }
-          el.compareBody.querySelectorAll("[data-zoom]").forEach(b => {
-            b.classList.toggle("active", b.dataset.zoom === state.compareZoom);
-          });
+          el.compareBody.querySelectorAll("[data-zoom]").forEach(b => b.classList.toggle("active", b.dataset.zoom === state.compareZoom));
         });
       });
 
@@ -3068,18 +2889,18 @@
 
     /* ==================== Event Listeners ==================== */
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    document.querySelectorAll("[data-close]").forEach(btn => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.close));
-    });
-    document.querySelectorAll(".modal-backdrop").forEach(bg => {
-      bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
-    });
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach(bg => bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); }));
 
     el.sortTabs.querySelectorAll(".sort-tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        setSortMode(tab.dataset.sort);
-        renderAll();
+      tab.addEventListener("click", () => { setSortMode(tab.dataset.sort); renderAll(); });
+    });
+
+    el.viewToggle.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.viewMode = btn.dataset.view;
+        localStorage.setItem(LS_VIEW_KEY, state.viewMode);
+        syncViewToggleUI();
       });
     });
 
@@ -3092,8 +2913,6 @@
       state.search = el.searchInput.value;
       el.searchClear.classList.toggle("show", !!state.search);
       if (state.search.trim() && state.category !== "전체") {
-        // Keep current category if user is searching within it (e.g. searching "100세" inside 치매/간병!)
-        // Only jump to 전체 if the query matches an explicit OTHER category synonym
         const matched = getMatchedCategoriesBySynonym(state.search);
         if (matched.length === 1 && matched[0] !== state.category) {
           state.category = "전체";
@@ -3107,13 +2926,9 @@
     el.searchInput.addEventListener("keydown", (e) => {
       if (!el.autocompleteBox.classList.contains("open")) return;
       const nodes = el.autocompleteBox.querySelectorAll(".ac-item");
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        state.acIndex = (state.acIndex + 1) % nodes.length;
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        state.acIndex = (state.acIndex - 1 + nodes.length) % nodes.length;
-      } else if (e.key === "Enter" && state.acIndex >= 0) {
+      if (e.key === "ArrowDown") { e.preventDefault(); state.acIndex = (state.acIndex + 1) % nodes.length; }
+      else if (e.key === "ArrowUp") { e.preventDefault(); state.acIndex = (state.acIndex - 1 + nodes.length) % nodes.length; }
+      else if (e.key === "Enter" && state.acIndex >= 0) {
         e.preventDefault();
         currentSuggestions[state.acIndex]?.action();
         el.autocompleteBox.classList.remove("open");
@@ -3125,9 +2940,7 @@
       nodes.forEach((n, i) => n.classList.toggle("active", i === state.acIndex));
     });
 
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".search-wrap")) el.autocompleteBox.classList.remove("open");
-    });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".search-wrap")) el.autocompleteBox.classList.remove("open"); });
 
     el.searchClear.addEventListener("click", () => {
       el.searchInput.value = "";
@@ -3150,76 +2963,40 @@
       renderAll();
     });
 
-    el.btnFavFilter.addEventListener("click", () => {
-      state.onlyFavorites = !state.onlyFavorites;
-      renderAll();
-    });
-
-    document.getElementById("btnClearCompare").addEventListener("click", () => {
-      state.compareIds = [];
-      renderAll();
-    });
-
+    el.btnFavFilter.addEventListener("click", () => { state.onlyFavorites = !state.onlyFavorites; renderAll(); });
+    document.getElementById("btnClearCompare").addEventListener("click", () => { state.compareIds = []; renderAll(); });
     document.getElementById("btnOpenCompare").addEventListener("click", openCompareModal);
-
-    document.getElementById("btnOpenAdd").addEventListener("click", () => {
-      el.addForm.reset();
-      el.addModal.classList.add("open");
-    });
+    document.getElementById("btnOpenAdd").addEventListener("click", () => { el.addForm.reset(); el.addModal.classList.add("open"); });
 
     document.getElementById("btnSubmitAdd").addEventListener("click", async () => {
       const fd = new FormData(el.addForm);
-      if (!fd.get("insurer") || !fd.get("name") || !fd.get("monthlyPrice")) {
-        alert("보험사, 상품명, 월 보험료는 필수입니다.");
-        return;
-      }
+      if (!fd.get("insurer") || !fd.get("name") || !fd.get("monthlyPrice")) { alert("보험사, 상품명, 월 보험료는 필수입니다."); return; }
       const summaryVal = fd.get("summary") || "직접 입력한 실제 맞춤 견적";
       const matVal = fd.get("maturity") || "직접 입력";
       const payload = {
-        category: fd.get("category"),
-        insurer: fd.get("insurer"),
-        name: fd.get("name"),
-        monthlyPrice: Number(fd.get("monthlyPrice")),
-        coverageScore: Number(fd.get("coverageScore") || 88),
-        refundRate10y: 0,
-        maturity: matVal,
-        supportedMaturities: [matVal],
-        payTerm: "직접 입력",
-        summary: summaryVal,
-        uniqueStrengths: [summaryVal, "사용자가 직접 산출한 실제 견적"],
+        category: fd.get("category"), insurer: fd.get("insurer"), name: fd.get("name"),
+        monthlyPrice: Number(fd.get("monthlyPrice")), coverageScore: Number(fd.get("coverageScore") || 88),
+        refundRate10y: 0, maturity: matVal, supportedMaturities: [matVal], payTerm: "직접 입력",
+        summary: summaryVal, uniqueStrengths: [summaryVal, "사용자가 직접 산출한 실제 견적"],
         featureTags: ["내 견적", fd.get("category")],
         tags: { age60plus: false, under10y: false, nonRenewal: false, lowRefund: false, simpleReview: false, direct: true }
       };
 
       if (state.isLocalApi) {
-        const res = await fetch("/api/products", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch("/api/products", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         const json = await res.json();
         if (json.ok && json.product) {
           state.products.unshift(json.product);
           closeModal("addModal");
           selectCategory(json.product.category);
-        } else {
-          alert("저장 오류: " + (json.error || ""));
-        }
+        } else alert("저장 오류: " + (json.error || ""));
       } else {
         const localProd = {
-          ...payload,
-          id: "custom-" + Date.now().toString(36),
-          isCustom: true,
-          baseAge: 35,
-          popularityScore: 70,
-          popularityBadge: "",
-          popularityNote: "사용자 직접 추가 견적",
-          priceNote: "기준: 사용자 직접 입력",
-          maxJoinAge: 75,
-          maturityYears: 10,
+          ...payload, id: "custom-" + Date.now().toString(36), isCustom: true, baseAge: 35,
+          popularityScore: 70, popularityBadge: "", popularityNote: "사용자 직접 추가 견적",
+          priceNote: "기준: 사용자 직접 입력", maxJoinAge: 75, maturityYears: 10,
           keywords: [payload.category, payload.insurer, "내견적"],
-          coverages: ["직접 입력한 실제 견적 조건"],
-          cautions: ["청약 전 약관 및 설계서 최종 확인 필요"],
+          coverages: ["직접 입력한 실제 견적 조건"], cautions: ["청약 전 약관 및 설계서 최종 확인 필요"],
           officialUrl: "https://www.e-insmarket.or.kr"
         };
         const custom = JSON.parse(localStorage.getItem(LS_CUSTOM_KEY) || "[]");
